@@ -23,6 +23,8 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--c-phys);outline-offset:2px}
 .muted{color:var(--ink-3)}
 .mono{font-family:var(--mono)}
+.la{font-style:italic;font-weight:400;color:var(--ink-3);letter-spacing:.02em;text-transform:none}
+dialog .la,#tip .la,.callout .la{color:var(--paper-3)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- masthead ---------- */
@@ -260,7 +262,7 @@ dialog .note{color:var(--paper-3)}
   <div class="mast-top">
     <span>Descriptio Stoica · Vol. I</span>
     <span class="sync" id="sync" data-s="local" role="status"><i></i><span id="sync-t">Browser only</span></span>
-    <span id="mast-today">Hodie</span>
+    <span id="mast-today">Today</span>
   </div>
   <div class="mast-grid">
     <aside class="callout" aria-label="Epigraph">
@@ -277,7 +279,7 @@ dialog .note{color:var(--paper-3)}
   <canvas id="ticker" class="display" role="img" aria-label="Memento mori"></canvas>
   <div class="toolbar no-print">
     <button class="btn primary" id="btn-today" type="button">Record today ›</button>
-    <button class="btn" id="btn-settings" type="button">Vita · Settings</button>
+    <button class="btn" id="btn-settings" type="button">Settings</button>
     <button class="btn" id="btn-print" type="button">Print / PDF</button>
     <button class="btn" id="btn-json" type="button">Export JSON</button>
   </div>
@@ -288,40 +290,40 @@ dialog .note{color:var(--paper-3)}
 <section class="sec" id="schema" aria-labelledby="schema-h">
   <div class="sec-head" style="--c:var(--c-sch)">
     <span class="dot"></span><span class="ln"></span>
-    <div class="sec-title" id="schema-h"><span class="num">§ 0</span>Schema<small>Tripartita philosophia · the structure of this page</small></div>
+    <div class="sec-title" id="schema-h"><span class="num">§ 0</span>Structure<small>The three parts of Stoic philosophy · <i class="la">schema · tripartita philosophia</i></small></div>
     <div class="sec-desc">The Stoics divided philosophy into three linked disciplines. Each track below is one of them, and each leads to a section of this page.</div>
   </div>
   <div class="schema">
-    <div class="root-node"><b>PHILOSOPHIA</b><span>Secundum naturam vivere: live according to nature</span></div>
+    <div class="root-node"><b>PHILOSOPHY</b><span>Live according to nature · <i class="la">philosophia</i></span></div>
     <div class="tracks">
       <div class="track" style="--c:var(--c-log)">
-        <a class="track-label" href="#logica"><span class="dot"></span><span><b>LOGICA</b><span>Ratio · clear thinking · § III</span></span></a>
+        <a class="track-label" href="#logica"><span class="dot"></span><span><b>LOGIC</b><span>Clear thinking · § III · <i class="la">logica</i></span></span></a>
         <div class="boxes">
-          <div class="box"><span class="n">1.1</span><b>Ratio / Logos</b><p>The order that governs all things.</p></div>
-          <div class="box"><span class="n">1.2</span><b>Index</b><p>Named attributes recorded for each day.</p></div>
-          <div class="box"><span class="n">1.3</span><b>Identitas</b><p>Every day has a unique, permanent ID.</p></div>
-          <div class="box"><span class="n">1.4</span><b>Quaestio</b><p>Search the days by any index.</p></div>
-          <div class="box"><span class="n">1.5</span><b>Tabula</b><p>The ledger of recorded days.</p></div>
+          <div class="box"><span class="n">1.1 · <i>Ratio / Logos</i></span><b>Reason</b><p>The order that governs all things.</p></div>
+          <div class="box"><span class="n">1.2 · <i>Index</i></span><b>Indices</b><p>Named attributes recorded for each day.</p></div>
+          <div class="box"><span class="n">1.3 · <i>Identitas</i></span><b>Day IDs</b><p>Every day has a unique, permanent ID.</p></div>
+          <div class="box"><span class="n">1.4 · <i>Quaestio</i></span><b>Search</b><p>Find days by any index.</p></div>
+          <div class="box"><span class="n">1.5 · <i>Tabula</i></span><b>Ledger</b><p>Every recorded day in one table.</p></div>
         </div>
       </div>
       <div class="track" style="--c:var(--c-phys)">
-        <a class="track-label" href="#physica"><span class="dot"></span><span><b>PHYSICA</b><span>Natura · the order of nature · § I</span></span></a>
+        <a class="track-label" href="#physica"><span class="dot"></span><span><b>NATURE</b><span>The order of nature · § I · <i class="la">physica</i></span></span></a>
         <div class="boxes">
-          <div class="box"><span class="n">2.1</span><b>Tempus</b><p>Years, months, days: one disc each.</p></div>
-          <div class="box"><span class="n">2.2</span><b>Memento mori</b><p>The countdown to your expected terminus.</p></div>
-          <div class="box"><span class="n">2.3</span><b>Annus</b><p>Any year opened as twelve months.</p></div>
-          <div class="box"><span class="n">2.4</span><b>Sympatheia</b><p>Each day connected to the whole.</p></div>
+          <div class="box"><span class="n">2.1 · <i>Tempus</i></span><b>Time</b><p>Years, months, days: one disc each.</p></div>
+          <div class="box"><span class="n">2.2 · <i>Memento mori</i></span><b>Countdown</b><p>Time left until your expected end.</p></div>
+          <div class="box"><span class="n">2.3 · <i>Annus</i></span><b>Year view</b><p>Any year opened as twelve months.</p></div>
+          <div class="box"><span class="n">2.4 · <i>Sympatheia</i></span><b>Connection</b><p>Each day linked to the whole.</p></div>
         </div>
       </div>
       <div class="track" style="--c:var(--c-eth)">
-        <a class="track-label" href="#ethica"><span class="dot"></span><span><b>ETHICA</b><span>Mores · how to live · § II</span></span></a>
+        <a class="track-label" href="#ethica"><span class="dot"></span><span><b>ETHICS</b><span>How to live · § II · <i class="la">ethica</i></span></span></a>
         <div class="boxes">
-          <div class="box"><span class="n">3.1</span><b>Virtus</b><p>The sole good: summum bonum.</p></div>
-          <div class="box"><span class="n">3.2</span><b>Prudentia</b><p>Wisdom; practical judgment.</p></div>
-          <div class="box"><span class="n">3.3</span><b>Iustitia</b><p>Justice; duty to others.</p></div>
-          <div class="box"><span class="n">3.4</span><b>Fortitudo</b><p>Courage; endurance.</p></div>
-          <div class="box"><span class="n">3.5</span><b>Temperantia</b><p>Temperance; self-control.</p></div>
-          <div class="box"><span class="n">3.6</span><b>Dichotomia</b><p>What is, and is not, in our power.</p></div>
+          <div class="box"><span class="n">3.1 · <i>Virtus</i></span><b>Virtue</b><p>The only true good.</p></div>
+          <div class="box"><span class="n">3.2 · <i>Prudentia</i></span><b>Wisdom</b><p>Practical judgment.</p></div>
+          <div class="box"><span class="n">3.3 · <i>Iustitia</i></span><b>Justice</b><p>Fairness and duty to others.</p></div>
+          <div class="box"><span class="n">3.4 · <i>Fortitudo</i></span><b>Courage</b><p>Endurance and bravery.</p></div>
+          <div class="box"><span class="n">3.5 · <i>Temperantia</i></span><b>Temperance</b><p>Self-control and moderation.</p></div>
+          <div class="box"><span class="n">3.6 · <i>Dichotomia</i></span><b>Control</b><p>What is, and is not, in our power.</p></div>
         </div>
       </div>
     </div>
@@ -332,29 +334,29 @@ dialog .note{color:var(--paper-3)}
 <section class="sec" id="physica" aria-labelledby="physica-h">
   <div class="sec-head" style="--c:var(--c-phys)">
     <span class="dot"></span><span class="ln"></span>
-    <div class="sec-title" id="physica-h"><span class="num">§ I</span>Physica<small>Natura · tempus · the span of a life</small></div>
+    <div class="sec-title" id="physica-h"><span class="num">§ I</span>Nature &amp; Time<small>The span of a life · <i class="la">physica · natura · tempus</i></small></div>
     <div class="sec-desc">Each block is one year. Each year holds twelve months, and each month holds its days, one disc per day.</div>
   </div>
 
   <canvas id="cd-display" class="display" role="img" aria-label="Countdown"></canvas>
-  <div class="cd-cap"><span>Dies reliqui · horae : minuta : secunda</span><span id="cd-term">Terminus —</span></div>
+  <div class="cd-cap"><span>Days left · hours : minutes : seconds &nbsp;<i class="la">dies reliqui</i></span><span id="cd-term">Expected end —</span></div>
   <div class="sr" aria-live="polite" id="cd-live"></div>
 
   <div class="stats" role="group" aria-label="Life statistics">
-    <div class="stat"><span class="lbl">Aetas · age</span><output id="s-age">—</output></div>
-    <div class="stat"><span class="lbl">Dies vitae · days lived</span><output id="s-lived">—</output></div>
-    <div class="stat"><span class="lbl">Dies reliqui · days left</span><output id="s-left">—</output></div>
-    <div class="stat"><span class="lbl">Hebdomades · weeks left</span><output id="s-weeks">—</output></div>
-    <div class="stat"><span class="lbl">Pars acta · share lived</span><output id="s-pct">—</output></div>
+    <div class="stat"><span class="lbl">Age <i class="la">aetas</i></span><output id="s-age">—</output></div>
+    <div class="stat"><span class="lbl">Days lived <i class="la">dies vitae</i></span><output id="s-lived">—</output></div>
+    <div class="stat"><span class="lbl">Days left <i class="la">dies reliqui</i></span><output id="s-left">—</output></div>
+    <div class="stat"><span class="lbl">Weeks left <i class="la">hebdomades</i></span><output id="s-weeks">—</output></div>
+    <div class="stat"><span class="lbl">Share lived <i class="la">pars acta</i></span><output id="s-pct">—</output></div>
   </div>
   <div class="pbar" id="pbar" aria-hidden="true"></div>
 
   <div class="legend">
-    <span><i class="sw"></i>Actum · lived</span>
-    <span><i class="sw today"></i>Hodie · today</span>
-    <span><i class="sw fut"></i>Futurum · to come</span>
-    <span><i class="sw add"></i>Additum · beyond expectancy</span>
-    <span><i class="sw rec"></i>Inscriptum · recorded</span>
+    <span><i class="sw"></i>Lived <i class="la">actum</i></span>
+    <span><i class="sw today"></i>Today <i class="la">hodie</i></span>
+    <span><i class="sw fut"></i>To come <i class="la">futurum</i></span>
+    <span><i class="sw add"></i>Beyond expectancy <i class="la">additum</i></span>
+    <span><i class="sw rec"></i>Recorded <i class="la">inscriptum</i></span>
     <span class="hint no-print">Hover a disc for its date and ID. Click it to open that year. Arrow keys move day by day.</span>
   </div>
   <div id="grid-wrap">
@@ -372,13 +374,13 @@ dialog .note{color:var(--paper-3)}
 <section class="sec" id="ethica" aria-labelledby="ethica-h">
   <div class="sec-head" style="--c:var(--c-eth)">
     <span class="dot"></span><span class="ln"></span>
-    <div class="sec-title" id="ethica-h"><span class="num">§ II</span>Ethica<small>Mores · virtus · quae in nostra potestate sunt</small></div>
+    <div class="sec-title" id="ethica-h"><span class="num">§ II</span>How to Live<small>Virtue and what is in our power · <i class="la">ethica · mores · virtus</i></small></div>
     <div class="sec-desc">Each day's record asks what was in your power, what wasn't, and which virtues you practiced.</div>
   </div>
   <div class="dich">
-    <div><h3>In nostra potestate</h3><p>Within our power: judgments, intentions, desires, aversions.</p></div>
-    <div><h3>Non in nostra potestate</h3><p>Outside our power: body, property, reputation, external events.</p></div>
-    <div><h3>Indifferentia</h3><p>Adiaphora: neither good nor bad in themselves. Preferred (commoda) or dispreferred (incommoda).</p></div>
+    <div><h3>In our power <i class="la">in nostra potestate</i></h3><p>Judgments, intentions, desires, aversions.</p></div>
+    <div><h3>Not in our power <i class="la">non in nostra potestate</i></h3><p>Body, property, reputation, external events.</p></div>
+    <div><h3>Indifferent things <i class="la">indifferentia</i></h3><p>Neither good nor bad in themselves: preferred (commoda) or dispreferred (incommoda).</p></div>
   </div>
   <div class="tally" id="tally"></div>
   <div class="ethica-foot">
@@ -391,7 +393,7 @@ dialog .note{color:var(--paper-3)}
 <section class="sec ledger-sec" id="logica" aria-labelledby="logica-h">
   <div class="sec-head" style="--c:var(--c-log)">
     <span class="dot"></span><span class="ln"></span>
-    <div class="sec-title" id="logica-h"><span class="num">§ III</span>Logica<small>Ratio · indices · tabula</small></div>
+    <div class="sec-title" id="logica-h"><span class="num">§ III</span>Reason &amp; Records<small>Indices, search and the ledger · <i class="la">logica · ratio · tabula</i></small></div>
     <div class="sec-desc">Every attribute is an index. Every day has an ID: its date plus a 26-digit random number.</div>
   </div>
   <div class="logica no-print">
@@ -404,7 +406,7 @@ dialog .note{color:var(--paper-3)}
       </div>
     </div>
     <div class="panel">
-      <h3>Quaestio <span>highlight days on the grid</span></h3>
+      <h3>Search <span>highlight days on the grid · <i class="la">quaestio</i></span></h3>
       <div class="qrow">
         <select id="q-key" aria-label="Index to search"></select>
         <input id="q-val" list="q-vals" placeholder="Value, e.g. Fresno" aria-label="Value to match">
@@ -434,14 +436,14 @@ dialog .note{color:var(--paper-3)}
 
 <footer>
   <div class="principia">
-    <div><b>Secundum naturam vivere</b><span>Live in accordance with nature, that is, reason.</span></div>
-    <div><b>Ratio / Logos</b><span>The universal reason that orders the cosmos.</span></div>
-    <div><b>Sympatheia</b><span>Cognatio rerum: all things are interconnected.</span></div>
-    <div><b>Tranquillitas animi</b><span>Peace of mind; emotional equanimity.</span></div>
-    <div><b>Premeditatio malorum</b><span>Rehearse adversity to meet it calmly.</span></div>
-    <div><b>Memento mori</b><span>Remember that you must die.</span></div>
-    <div><b>Amor fati</b><span>Love your fate; embrace whatever happens.</span></div>
-    <div><b>Summum bonum</b><span>Virtue is the only true good.</span></div>
+    <div><b>Live by nature</b><span><i>Secundum naturam vivere</i>: live in accordance with reason.</span></div>
+    <div><b>Universal reason</b><span><i>Ratio / Logos</i>: the order of the cosmos.</span></div>
+    <div><b>Interconnection</b><span><i>Sympatheia</i>: all things are linked.</span></div>
+    <div><b>Peace of mind</b><span><i>Tranquillitas animi</i>: emotional equanimity.</span></div>
+    <div><b>Prepare for adversity</b><span><i>Premeditatio malorum</i>: rehearse hardship to meet it calmly.</span></div>
+    <div><b>Remember death</b><span><i>Memento mori</i>: remember that you must die.</span></div>
+    <div><b>Love of fate</b><span><i>Amor fati</i>: embrace whatever happens.</span></div>
+    <div><b>The highest good</b><span><i>Summum bonum</i>: virtue is the only true good.</span></div>
   </div>
   <div class="colophon"><span>Schema Stoicum · Descriptio Stoica</span><span id="colo-id">—</span><span id="colo-mode">—</span></div>
 </footer>
@@ -471,16 +473,16 @@ dialog .note{color:var(--paper-3)}
 <!-- Settings -->
 <dialog id="set-dlg" aria-labelledby="set-h">
   <form method="dialog" id="set-form">
-    <div class="dlg-head"><div class="bracket" id="set-h">┌─ [ VITA | SETTINGS ]</div>
+    <div class="dlg-head"><div class="bracket" id="set-h">┌─ [ SETTINGS | VITA ]</div>
       <div class="meta"><span>The finite parameters of one life</span></div></div>
     <div class="dlg-body">
       <div class="sgrid">
-        <label class="full"><span class="lbl">Nomen <small>name shown in the masthead (optional)</small></span><input id="set-name" maxlength="60" autocomplete="off"></label>
-        <label><span class="lbl">Dies natalis <small>date of birth</small></span><input id="set-birth" type="date" required></label>
-        <label><span class="lbl">Expectatio <small>life expectancy, in years</small></span><input id="set-exp" type="number" min="1" max="120" step="1" required></label>
-        <label><span class="lbl">Spatium <small>years shown on the grid (100–120)</small></span><input id="set-span" type="number" min="100" max="120" step="1" required></label>
-        <label><span class="lbl">Semen <small>random seed behind every day ID</small></span><input id="set-seed" readonly></label>
-        <p class="note full" style="margin:0">The countdown runs to your date of birth plus your life expectancy. Days after that point appear as <i>Additum</i>, time beyond what you expected. Every day's ID comes from its date and this seed, so IDs never change. The seed is included in exports.</p>
+        <label class="full"><span class="lbl">Name <small>shown in the masthead (optional) · <i class="la">nomen</i></small></span><input id="set-name" maxlength="60" autocomplete="off"></label>
+        <label><span class="lbl">Date of birth <small><i class="la">dies natalis</i></small></span><input id="set-birth" type="date" required></label>
+        <label><span class="lbl">Life expectancy <small>in years · <i class="la">expectatio</i></small></span><input id="set-exp" type="number" min="1" max="120" step="1" required></label>
+        <label><span class="lbl">Years on the grid <small>100–120 · <i class="la">spatium</i></small></span><input id="set-span" type="number" min="100" max="120" step="1" required></label>
+        <label><span class="lbl">ID seed <small>random seed behind every day ID · <i class="la">semen</i></small></span><input id="set-seed" readonly></label>
+        <p class="note full" style="margin:0">The countdown runs to your date of birth plus your life expectancy. Days after that point appear as <i>beyond expectancy</i> (<i>additum</i>). Every day's ID comes from its date and this seed, so IDs never change. The seed is included in exports.</p>
       </div>
     </div>
     <div class="dlg-foot">
@@ -515,17 +517,17 @@ const MONTHS_LA = ['Ianuarius','Februarius','Martius','Aprilis','Maius','Iunius'
 const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAYS_LA = ['Dies Solis','Dies Lunae','Dies Martis','Dies Mercurii','Dies Iovis','Dies Veneris','Dies Saturni'];
 const DAYS_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const WD = ['SO','LU','MA','ME','IO','VE','SA'];
+const WD = ['SU','MO','TU','WE','TH','FR','SA'];
 const VIRTUES = [
-  {k:'prudentia',  la:'Prudentia',  en:'Wisdom · judgment'},
-  {k:'iustitia',   la:'Iustitia',   en:'Justice · duty'},
-  {k:'fortitudo',  la:'Fortitudo',  en:'Courage · endurance'},
-  {k:'temperantia',la:'Temperantia',en:'Temperance · restraint'}];
+  {k:'prudentia',  la:'Prudentia',  en:'Wisdom', d:'practical judgment'},
+  {k:'iustitia',   la:'Iustitia',   en:'Justice', d:'duty to others'},
+  {k:'fortitudo',  la:'Fortitudo',  en:'Courage', d:'endurance'},
+  {k:'temperantia',la:'Temperantia',en:'Temperance', d:'self-control'}];
 const TEXTS = [
-  {k:'inPower',     la:'In nostra potestate',      en:'What was in my power today: my judgments, intentions, choices'},
-  {k:'notInPower',  la:'Non in nostra potestate',  en:'What was not: events, other people, outcomes'},
-  {k:'premeditatio',la:'Premeditatio malorum',     en:'What might go wrong, and how I would meet it'},
-  {k:'notes',       la:'Commentarium · Amor fati', en:'What happened, and what I accept'}];
+  {k:'inPower',     en:'In my power',            la:'in nostra potestate',     d:'my judgments, intentions, choices today'},
+  {k:'notInPower',  en:'Not in my power',        la:'non in nostra potestate', d:'events, other people, outcomes'},
+  {k:'premeditatio',en:'Prepare for adversity',  la:'premeditatio malorum',    d:'what might go wrong, and how I would meet it'},
+  {k:'notes',       en:'Notes & acceptance',     la:'commentarium · amor fati', d:'what happened, and what I accept'}];
 
 /* ---------- utilities ---------- */
 const pad = n => String(n).padStart(2, '0');
@@ -634,7 +636,8 @@ function life(){
 }
 function ageAt(L, y, m, d){ return y - L.by - ((m < L.bm || (m === L.bm && d < L.bd)) ? 1 : 0); }
 function status(L, n){ return n < L.todayDn ? 'lived' : n === L.todayDn ? 'today' : n < L.termDn ? 'future' : 'add'; }
-const STATUS_LA = { lived:'Actum · lived', today:'Hodie · today', future:'Futurum · to come', add:'Additum · beyond expectancy' };
+const STATUS_LA = { lived:'Lived', today:'Today', future:'To come', add:'Beyond expectancy' };
+const STATUS_LAT = { lived:'actum', today:'hodie', future:'futurum', add:'additum' };
 function isEmptyRec(r){ if (!r) return true; if (r.virtues && r.virtues.length) return false; if (r.idx && Object.values(r.idx).some(v => v)) return false; return !TEXTS.some(t => r[t.k]); }
 
 /* ---------- flip-disc display ---------- */
@@ -796,11 +799,11 @@ setInterval(() => { grid.blink = !grid.blink || REDUCED; drawOver(); }, 650);
 
 function tipHTML(n){
   const L = life(), [y, m, d] = fromDn(n), ds = ymd(y, m, d), rec = state.days[ds], w = weekday(y, m, d);
-  let h = `<b>${ds}</b> · ${DAYS_LA[w]} · ${DAYS_EN[w]}<br><span class="id">${dayId(ds)}</span><br>`;
-  h += `DIES VITAE ${fmt(n - L.birthDn + 1)} · AETAS ${ageAt(L, y, m, d)} · ${STATUS_LA[status(L, n)]}`;
+  let h = `<b>${ds}</b> · ${DAYS_EN[w]} <i class="la">${DAYS_LA[w].toLowerCase()}</i><br><span class="id">${dayId(ds)}</span><br>`;
+  h += `Day ${fmt(n - L.birthDn + 1)} of life · Age ${ageAt(L, y, m, d)} · ${STATUS_LA[status(L, n)]}`;
   if (rec && !isEmptyRec(rec)) {
     for (const [k, v] of Object.entries(rec.idx || {})) if (v) h += `<br>${esc(k.toUpperCase())}: ${esc(v)}`;
-    if (rec.virtues?.length) h += `<br>VIRTUS: ${rec.virtues.map(v => VIRTUES.find(x => x.k === v)?.la).join(', ')}`;
+    if (rec.virtues?.length) h += `<br>Virtues: ${rec.virtues.map(v => VIRTUES.find(x => x.k === v)?.en).join(', ')}`;
   }
   return h;
 }
@@ -847,12 +850,12 @@ function renderYear(){
   const el = $('#year'), L = life();
   if (!yearView || !L) { el.hidden = true; return; }
   const { y } = yearView, yi = y - L.by;
-  let h = `<div class="year-head"><span><b>Annus ${roman(y)}</b> &nbsp;· ${y} · aetas ${Math.max(0, yi - 1)}–${yi}</span>
+  let h = `<div class="year-head"><span><b>${y}</b> &nbsp;· Age ${Math.max(0, yi - 1)}–${yi} · <i class="la">annus ${roman(y)}</i></span>
     <span class="nav"><button class="btn small" data-yr="-1" type="button" ${yi <= 0 ? 'disabled' : ''}>‹ ${y - 1}</button>
     <button class="btn small" data-yr="1" type="button" ${yi >= L.span - 1 ? 'disabled' : ''}>${y + 1} ›</button>
     <button class="btn small" data-yr="close" type="button">Close ✕</button></span></div><div class="months">`;
   for (let m = 0; m < 12; m++) {
-    h += `<div class="month" data-month="${m}"><h4>${roman(m + 1)} · ${MONTHS_LA[m]} <span>${MONTHS_EN[m].slice(0, 3)}</span></h4><div class="cal">`;
+    h += `<div class="month" data-month="${m}"><h4>${MONTHS_EN[m]} <span><i>${MONTHS_LA[m]}</i> · ${roman(m + 1)}</span></h4><div class="cal">`;
     h += WD.map(w => `<span class="wd">${w}</span>`).join('');
     for (let i = 0, off = weekday(y, m, 1); i < off; i++) h += '<span></span>';
     for (let d = 1, nd = dim(y, m); d <= nd; d++) {
@@ -886,9 +889,9 @@ function renderDay(){
   const L = life(), ds = curDay, [y, m, d] = parseYmd(ds), n = dn(y, m, d), w = weekday(y, m, d), rec = state.days[ds] || { idx:{}, virtues:[] };
   $('#day-bracket').textContent = `┌─ [ DAY ${pad(d)} | ${ds} ]`;
   $('#day-id').textContent = dayId(ds);
-  $('#day-meta').innerHTML = `<span>${DAYS_LA[w]} · ${DAYS_EN[w]}</span><span>${d} ${MONTHS_LA[m]} ${roman(y)}</span><span>Dies vitae ${fmt(n - L.birthDn + 1)} · Aetas ${ageAt(L, y, m, d)}</span><span>${STATUS_LA[status(L, n)]}</span>`;
+  $('#day-meta').innerHTML = `<span>${DAYS_EN[w]} <i class="la">${DAYS_LA[w].toLowerCase()}</i></span><span>${d} ${MONTHS_EN[m]} ${y} <i class="la">${roman(y)}</i></span><span>Day ${fmt(n - L.birthDn + 1)} of life · Age ${ageAt(L, y, m, d)}</span><span>${STATUS_LA[status(L, n)]} <i class="la">${STATUS_LAT[status(L, n)]}</i></span>`;
   const keys = state.settings.indexKeys;
-  let h = `<div class="group"><span class="lbl"><span>Indices <small>Logica: attributes of this day</small></span><button class="btn small" type="button" id="day-addidx">+ Index</button></span>`;
+  let h = `<div class="group"><span class="lbl"><span>Indices <small>attributes of this day · <i class="la">logica</i></small></span><button class="btn small" type="button" id="day-addidx">+ Index</button></span>`;
   keys.forEach((k, i) => {
     const vals = [...new Set(Object.values(state.days).map(r => r.idx?.[k]).filter(Boolean))].slice(0, 200);
     h += `<label class="frow"><span>INDEX ${pad(i + 1)}:</span><span class="k" title="${esc(k)}">${esc(k)}</span>
@@ -896,12 +899,12 @@ function renderDay(){
       <datalist id="dl-${i}">${vals.map(v => `<option value="${esc(v)}">`).join('')}</datalist>`;
   });
   if (!keys.length) h += `<p class="note">No indices yet. Add one, such as Location or Home.</p>`;
-  h += `</div><div class="group"><span class="lbl"><span>Virtus <small>Ethica: which virtues did you practice?</small></span></span><div class="virtues">`;
-  for (const v of VIRTUES) h += `<button type="button" class="vbtn" data-v="${v.k}" aria-pressed="${(rec.virtues || []).includes(v.k)}"><b>${v.la}</b><span>${v.en}</span></button>`;
-  h += `</div></div><div class="group"><span class="lbl"><span>Dichotomia <small>the dichotomy of control</small></span></span><div class="two">`;
-  for (const t of TEXTS.slice(0, 2)) h += `<label><span class="lbl">${t.la} <small>${t.en}</small></span><textarea data-t="${t.k}">${esc(rec[t.k] || '')}</textarea></label>`;
+  h += `</div><div class="group"><span class="lbl"><span>Virtues <small>which did you practice today? · <i class="la">virtus</i></small></span></span><div class="virtues">`;
+  for (const v of VIRTUES) h += `<button type="button" class="vbtn" data-v="${v.k}" aria-pressed="${(rec.virtues || []).includes(v.k)}"><b>${v.en}</b><span><i>${v.la}</i> · ${v.d}</span></button>`;
+  h += `</div></div><div class="group"><span class="lbl"><span>Control <small>what was, and wasn't, in your power · <i class="la">dichotomia</i></small></span></span><div class="two">`;
+  for (const t of TEXTS.slice(0, 2)) h += `<label><span class="lbl">${t.en} <small>${t.d} · <i class="la">${t.la}</i></small></span><textarea data-t="${t.k}">${esc(rec[t.k] || '')}</textarea></label>`;
   h += `</div></div><div class="group two">`;
-  for (const t of TEXTS.slice(2)) h += `<label><span class="lbl">${t.la} <small>${t.en}</small></span><textarea data-t="${t.k}">${esc(rec[t.k] || '')}</textarea></label>`;
+  for (const t of TEXTS.slice(2)) h += `<label><span class="lbl">${t.en} <small>${t.d} · <i class="la">${t.la}</i></small></span><textarea data-t="${t.k}">${esc(rec[t.k] || '')}</textarea></label>`;
   $('#day-body').innerHTML = h + `</div>`;
   $('#day-saved').textContent = state.days[ds]?.updated ? 'Saved ' + new Date(state.days[ds].updated).toLocaleString() : 'Not yet recorded';
   $('#day-prev').disabled = n - 1 < L.birthDn; $('#day-next').disabled = n + 1 > L.lastDn;
@@ -970,11 +973,11 @@ function renderEthica(){
   const max = Math.max(1, ...counts);
   $('#tally').innerHTML = VIRTUES.map((v, i) => {
     const on = Math.round(counts[i] / max * 40);
-    return `<div class="trow"><b>${v.la}<span>${v.en.split(' · ')[0]}</span></b>
+    return `<div class="trow"><b>${v.en}<span><i>${v.la}</i></span></b>
       <div class="dots" aria-hidden="true">${'<i class="on"></i>'.repeat(on)}${'<i></i>'.repeat(40 - on)}</div><span class="n">${counts[i]}</span></div>`;
   }).join('');
   const dich = recs.filter(r => r.inPower || r.notInPower).length, prem = recs.filter(r => r.premeditatio).length;
-  $('#ethica-sum').textContent = `${fmt(recs.length)} days recorded · ${fmt(dich)} with notes on control · ${fmt(prem)} with premeditatio`;
+  $('#ethica-sum').textContent = `${fmt(recs.length)} ${recs.length === 1 ? 'day' : 'days'} recorded · ${fmt(dich)} with notes on control · ${fmt(prem)} with adversity rehearsed`;
 }
 
 /* ---------- logica ---------- */
@@ -989,7 +992,7 @@ function renderLogica(){
   sel.innerHTML = keys.map(k => `<option>${esc(k)}</option>`).join('');
   if (keys.includes(prev)) sel.value = prev;
   fillQVals(); renderLedger();
-  $('#colo-id').textContent = 'Semen ' + state.settings.seed.slice(0, 8) + '…';
+  $('#colo-id').textContent = 'ID seed ' + state.settings.seed.slice(0, 8) + '…';
   const srv = store.mode === 'server';
   $('#data-where').textContent = srv ? 'stored on the server' : 'stored in this browser';
   $('#data-note').textContent = srv
@@ -1043,12 +1046,12 @@ $('#q-rec').onclick = () => { setQuery(new Set(Object.keys(state.days)), 'record
 $('#q-clear').onclick = () => { setQuery(null); $('#q-val').value = ''; };
 function renderLedger(){
   const keys = state.settings.indexKeys, rows = Object.entries(state.days).sort((a, b) => b[0].localeCompare(a[0]));
-  let h = `<thead><tr><th>Dies</th><th>Identitas</th>${keys.map(k => `<th>${esc(k)}</th>`).join('')}<th>Virtus</th><th>Commentarium</th></tr></thead><tbody>`;
+  let h = `<thead><tr><th>Date</th><th>ID</th>${keys.map(k => `<th>${esc(k)}</th>`).join('')}<th>Virtues</th><th>Notes</th></tr></thead><tbody>`;
   if (!rows.length) h += `<tr><td colspan="${keys.length + 4}" class="muted">No days recorded yet. Tabula rasa.</td></tr>`;
   for (const [ds, r] of rows) {
     const note = r.notes || r.inPower || r.notInPower || r.premeditatio || '';
     h += `<tr data-open="${ds}" tabindex="0"><td>${ds}</td><td class="id">${dayId(ds).slice(11)}</td>${keys.map(k => `<td>${esc(r.idx?.[k] || '')}</td>`).join('')}
-      <td>${(r.virtues || []).map(v => VIRTUES.find(x => x.k === v)?.la.slice(0, 4).toUpperCase()).join(' ')}</td><td>${esc(note.length > 80 ? note.slice(0, 80) + '…' : note)}</td></tr>`;
+      <td>${(r.virtues || []).map(v => VIRTUES.find(x => x.k === v)?.en).join(' ')}</td><td>${esc(note.length > 80 ? note.slice(0, 80) + '…' : note)}</td></tr>`;
   }
   $('#ledger').innerHTML = h + '</tbody>';
 }
@@ -1091,7 +1094,7 @@ $('#d-file').onchange = async e => {
 $('#btn-print').onclick = () => window.print();
 addEventListener('beforeprint', () => {
   const L = life(), s = state.settings;
-  $('#print-meta').textContent = L ? `${s.name ? s.name + ' · ' : ''}Natus ${s.birth} · Expectatio ${s.expectancy} anni · Terminus ${ymd(L.termDate.getFullYear(), L.termDate.getMonth(), L.termDate.getDate())} · Printed ${new Date().toLocaleString()}` : '';
+  $('#print-meta').textContent = L ? `${s.name ? s.name + ' · ' : ''}Born ${s.birth} · Life expectancy ${s.expectancy} years · Expected end ${ymd(L.termDate.getFullYear(), L.termDate.getMonth(), L.termDate.getDate())} · Printed ${new Date().toLocaleString()}` : '';
   pal = PAL.print; drawBase();
 });
 addEventListener('afterprint', () => { pal = PAL.screen; drawBase(); });
@@ -1121,9 +1124,9 @@ function tick(){
 function refreshData(){ drawBase(); drawOver(); if (yearView) renderYear(); renderEthica(); renderLedger(); fillQVals(); }
 function refreshAll(){
   const L = life(), s = state.settings;
-  $('#mast-today').textContent = 'Hodie ' + ymd(...todayParts());
-  $('#mast-name').textContent = s.name ? `vita ${s.name} · memento mori` : 'memento mori';
-  $('#cd-term').textContent = L ? `Terminus ${ymd(L.termDate.getFullYear(), L.termDate.getMonth(), L.termDate.getDate())} · ${s.expectancy} anni` : 'Terminus —';
+  $('#mast-today').textContent = 'Today ' + ymd(...todayParts());
+  $('#mast-name').textContent = s.name ? `${s.name} · memento mori` : 'memento mori';
+  $('#cd-term').innerHTML = L ? `Expected end ${ymd(L.termDate.getFullYear(), L.termDate.getMonth(), L.termDate.getDate())} · ${s.expectancy} years &nbsp;<i class="la">terminus</i>` : 'Expected end —';
   layoutGrid(); renderYear(); renderEthica(); renderLogica(); tick();
 }
 const recordToday = () => { const L = life(); if (!L) return openSettings(true); openDay(ymd(...L.today)); };
