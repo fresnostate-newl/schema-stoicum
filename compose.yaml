@@ -21,3 +21,4 @@ services:
 
 volumes:
   schema-stoicum-data:
+    name: schema-stoicum-data   # fixed name, shared with the Quadlet unit and README
