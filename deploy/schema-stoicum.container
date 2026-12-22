@@ -1,0 +1,25 @@
+# Podman Quadlet unit: starts Schema Stoicum with your user session.
+# Install:
+#   mkdir -p ~/.config/containers/systemd
+#   cp deploy/schema-stoicum.container ~/.config/containers/systemd/
+#   systemctl --user daemon-reload
+#   systemctl --user start schema-stoicum
+# Start at boot without logging in:  loginctl enable-linger $USER
+
+[Unit]
+Description=Schema Stoicum (Memento Mori life schematic)
+
+[Container]
+Image=localhost/schema-stoicum:latest
+ContainerName=schema-stoicum
+PublishPort=127.0.0.1:8080:8080
+Volume=schema-stoicum-data:/data
+# Environment=SCHEMA_PASSWORD=change-me
+HealthCmd=wget -qO- http://127.0.0.1:8080/api/health
+HealthInterval=30s
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Schema Stoicum — Descriptio Stoica</title>
+<style>
+:root{
+  --bg:#0c0e13; --bg-2:#11141b; --ink:#ecebe5; --ink-2:#b8b7b0; --ink-3:#7d818b;
+  --line:#8c919b; --rule:#2c313c; --fut:#262b35; --add:#161920;
+  --c-log:#3fbfcf; --c-phys:#f39a2b; --c-eth:#c3cf3a; --c-sch:#8f86f2;
+  --paper:#f3f1ea; --paper-ink:#121318; --paper-3:#6a6c72;
+  --sans:"Helvetica Neue","Nimbus Sans","Liberation Sans",Arial,sans-serif;
+  --mono:ui-monospace,"JetBrains Mono","DejaVu Sans Mono","Liberation Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{margin:0;font:14px/1.5 var(--sans)}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 28px 64px}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--c-phys);outline-offset:2px}
+.muted{color:var(--ink-3)}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- masthead ---------- */
+.mast-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--rule);padding:4px 0 8px}
+.sync{display:inline-flex;align-items:center;gap:6px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--ink-3)}
+.sync[data-s="saved"] i{background:var(--c-eth)}
+.sync[data-s="saving"] i{background:var(--c-phys)}
+.sync[data-s="error"] i{background:#ff5a4f}
+.sync[data-s="local"] i{background:var(--c-log)}
+.mast-grid{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:end;padding:30px 0 26px}
+.callout{background:var(--paper);color:var(--paper-ink);padding:14px 16px 16px;position:relative;align-self:start;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+.callout b{display:block;font:700 13px var(--sans);letter-spacing:.02em;margin-bottom:6px}
+.callout p{margin:0 0 8px;font:12px/1.5 var(--sans)}
+.callout p:last-child{margin:0;color:var(--paper-3);font-size:11px}
+.callout::after{content:"";position:absolute;right:-26px;bottom:-30px;width:14px;height:20px;background:var(--ink);clip-path:polygon(0 0,0 100%,28% 76%,48% 100%,62% 94%,44% 70%,80% 70%)}
+.mast-title h1{margin:0;font:400 clamp(44px,7.4vw,92px)/.95 var(--sans);letter-spacing:-.015em}
+.mast-title .by{margin:16px 0 0;font:700 15px var(--sans);letter-spacing:.01em}
+.mast-title .by2{margin:4px 0 0;font:700 15px var(--sans);color:var(--ink-2)}
+.display{display:block;width:100%;background:#050608;border:1px solid var(--rule)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--line);padding:8px 12px;cursor:pointer;border-radius:0;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{background:transparent;color:var(--ink)}
+.btn.small{padding:4px 8px;font-size:10px}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:disabled:hover{background:transparent;color:var(--ink);border-color:var(--line)}
+
+/* ---------- section heads: circle marker + rule, like a track ---------- */
+.sec{margin-top:58px}
+.sec-head{display:grid;grid-template-columns:18px 56px auto 1fr;align-items:center;gap:0 14px;margin-bottom:20px}
+.sec-head .dot{width:18px;height:18px;border:2px solid var(--c);border-radius:50%}
+.sec-head .ln{height:2px;background:var(--c)}
+.sec-title{font:700 22px/1 var(--sans);letter-spacing:.01em}
+.sec-title .num{color:var(--c);font-weight:400;margin-right:8px}
+.sec-title small{display:block;font:11px var(--mono);letter-spacing:.14em;color:var(--ink-3);margin-top:7px;text-transform:uppercase}
+.sec-desc{font:12px/1.5 var(--mono);color:var(--ink-2);max-width:400px;justify-self:end;text-align:right}
+.lbl{display:block;font:700 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.lbl small{font-weight:400;opacity:.7;letter-spacing:.04em;text-transform:none}
+
+/* ---------- schematic: tracks of outlined boxes ---------- */
+.schema{position:relative;padding-left:0}
+.root-node{display:inline-block;border:1px solid var(--c-sch);padding:8px 14px;margin:0 0 18px 0}
+.root-node b{display:block;font:700 13px var(--sans);letter-spacing:.2em;color:var(--c-sch)}
+.root-node span{font:11px var(--mono);color:var(--ink-2)}
+.tracks{position:relative;display:grid;gap:22px;padding-left:9px}
+.tracks::before{content:"";position:absolute;left:9px;top:-18px;bottom:22px;width:1px;background:var(--line)}
+.track{position:relative;display:grid;grid-template-columns:200px 1fr;align-items:start;--c:var(--line)}
+.track-label{position:relative;display:flex;align-items:center;gap:10px;padding-top:6px;margin-left:-9px;text-decoration:none}
+.track-label .dot{width:18px;height:18px;border:2px solid var(--c);border-radius:50%;background:var(--bg);flex:none}
+.track-label b{font:700 12px var(--sans);letter-spacing:.16em;color:var(--c)}
+.track-label span{display:block;font:10px var(--mono);color:var(--ink-3);letter-spacing:.06em}
+.track-label:hover b{text-decoration:underline}
+.boxes{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.boxes::before{content:"";position:absolute;left:-60px;right:0;top:15px;height:1px;background:var(--c)}
+.box{position:relative;border:1px solid var(--line);background:var(--bg);padding:8px 9px 9px;min-height:86px}
+.box .n{display:block;font:10px var(--mono);color:var(--c);letter-spacing:.08em}
+.box b{display:block;font:700 12px var(--sans);margin:2px 0 3px;color:var(--c)}
+.box p{margin:0;font:11px/1.4 var(--sans);color:var(--ink-2)}
+.box::after{content:"";position:absolute;left:9px;right:30%;bottom:-1px;height:2px;background:var(--c)}
+
+/* ---------- physica ---------- */
+.cd-cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);margin-top:14px}
+.stat{padding:10px 12px;border-right:1px solid var(--rule)}
+.stat:last-child{border-right:0}
+.stat .lbl{font-weight:400;color:var(--ink-3);margin:0}
+.stat output{display:block;font:600 20px/1.3 var(--mono)}
+.pbar{display:grid;grid-template-columns:repeat(100,1fr);gap:2px;margin-top:12px}
+.pbar i{aspect-ratio:1;border-radius:50%;background:var(--fut)}
+.pbar i.on{background:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:22px 0 10px;align-items:center;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--ink)}
+.sw.fut{background:var(--fut)}.sw.add{background:var(--add);box-shadow:inset 0 0 0 1px var(--rule)}
+.sw.today{background:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--c-phys)}
+.sw.rec{background:radial-gradient(circle,var(--bg) 0 28%,var(--ink) 30%)}
+.legend .hint{margin-left:auto;color:var(--ink-3);letter-spacing:.04em;text-transform:none}
+#grid-wrap{overflow-x:auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0}
+.grid-stack{position:relative}
+#grid-base{display:block}
+#grid-over{position:absolute;left:0;top:0;cursor:crosshair}
+.empty{padding:40px;text-align:center;font:12px var(--mono);border:1px dashed var(--line)}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--paper);color:var(--paper-ink);font:11px/1.5 var(--mono);padding:9px 11px;max-width:360px;display:none;box-shadow:5px 5px 0 rgba(0,0,0,.4)}
+#tip b{font:700 12px var(--sans)}
+#tip .id{color:var(--paper-3);word-break:break-all}
+
+/* year view */
+.year{margin-top:22px;border:1px solid var(--line)}
+.year-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line);font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.year-head b{font:700 16px var(--sans);letter-spacing:.04em;color:var(--c-phys);text-transform:none}
+.year-head .nav{display:flex;gap:6px}
+.months{display:grid;grid-template-columns:repeat(4,1fr)}
+.month{padding:10px 12px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.month.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{background:#2a2410}100%{background:transparent}}
+.month h4{margin:0 0 6px;font:700 11px var(--mono);letter-spacing:.1em;display:flex;justify-content:space-between;text-transform:uppercase;color:var(--c-phys)}
+.month h4 span{font-weight:400;color:var(--ink-3)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal .wd{font:9px var(--mono);color:var(--ink-3);text-align:center;letter-spacing:.06em}
+.cal button{aspect-ratio:1;border:1px solid var(--rule);background:transparent;font:10px var(--mono);padding:0;cursor:pointer;position:relative;color:var(--ink-2);border-radius:50%;min-width:0}
+.cal button.lived{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cal button.add{border-style:dashed;color:var(--ink-3)}
+.cal button.today{background:var(--ink);color:var(--bg);font-weight:700;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c-phys)}
+.cal button.rec::after{content:"";position:absolute;left:50%;bottom:12%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+.cal button:not(.lived):not(.today).rec::after{background:var(--c-phys)}
+.cal button:hover{outline:2px solid var(--c-phys);outline-offset:1px}
+.cal .void{visibility:hidden}
+
+/* ---------- ethica ---------- */
+.dich{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.dich > div{position:relative;padding:12px 14px 14px;border:1px solid var(--line)}
+.dich > div::after{content:"";position:absolute;left:14px;right:40%;bottom:-1px;height:2px;background:var(--c-eth)}
+.dich h3{margin:0 0 4px;font:700 13px var(--sans);color:var(--c-eth)}
+.dich p{margin:0;font:12px/1.5 var(--mono);color:var(--ink-2)}
+.tally{margin-top:22px;display:grid;gap:8px}
+.trow{display:grid;grid-template-columns:200px 1fr 60px;align-items:center;gap:12px;font:12px var(--mono)}
+.trow b{font:700 12px var(--sans);letter-spacing:.06em}
+.trow b span{font:11px var(--mono);color:var(--ink-3);letter-spacing:0;margin-left:6px}
+.dots{display:grid;grid-template-columns:repeat(40,1fr);gap:2px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--fut)}
+.dots i.on{background:var(--c-eth)}
+.trow .n{text-align:right}
+.ethica-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;font:12px var(--mono)}
+
+/* ---------- logica ---------- */
+.logica{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{position:relative;border:1px solid var(--line);padding:14px}
+.panel::after{content:"";position:absolute;left:14px;right:60%;bottom:-1px;height:2px;background:var(--c-log)}
+.panel h3{margin:0 0 10px;font:700 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;color:var(--c-log)}
+.panel h3 span{font:400 11px var(--mono);letter-spacing:.04em;color:var(--ink-3);text-transform:none}
+.irow{display:grid;grid-template-columns:72px 1fr auto auto auto;gap:6px;align-items:center;margin-bottom:6px;font:11px var(--mono);color:var(--ink-2)}
+input,textarea,select{font:13px var(--mono);border:1px solid var(--line);background:var(--bg-2);padding:7px 8px;border-radius:0;width:100%;color:var(--ink)}
+textarea{min-height:66px;resize:vertical;line-height:1.45}
+.qrow{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-bottom:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ledger-wrap{margin-top:24px;border:1px solid var(--line);max-height:420px;overflow:auto}
+.ledger{width:100%;border-collapse:collapse;font:12px var(--mono)}
+.ledger th{position:sticky;top:0;background:var(--bg);text-align:left;border-bottom:1px solid var(--c-log);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:8px;color:var(--c-log)}
+.ledger td{border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:top;color:var(--ink-2)}
+.ledger td:first-child{color:var(--ink)}
+.ledger tbody tr[data-open]{cursor:pointer}
+.ledger tbody tr[data-open]:hover td{background:var(--bg-2)}
+.ledger .id{font-size:10px;color:var(--ink-3);word-break:break-all}
+.note{font:11px/1.5 var(--mono);color:var(--ink-3)}
+
+/* ---------- footer ---------- */
+footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:18px}
+.principia{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.principia div{position:relative;border:1px solid var(--line);padding:9px 11px 11px}
+.principia div::after{content:"";position:absolute;left:11px;right:50%;bottom:-1px;height:2px;background:var(--c-sch)}
+.principia b{display:block;font:700 12px var(--sans);color:var(--c-sch)}
+.principia span{font:11px/1.45 var(--sans);color:var(--ink-2)}
+.colophon{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:14px}
+
+/* ---------- dialogs: light callout panels ---------- */
+dialog{border:0;border-radius:0;padding:0;max-width:800px;width:calc(100% - 32px);background:var(--paper);color:var(--paper-ink);box-shadow:10px 10px 0 rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(6,7,10,.72)}
+dialog input,dialog textarea,dialog select{background:#fff;color:var(--paper-ink);border-color:#9a9b9f}
+dialog .btn{color:var(--paper-ink);border-color:var(--paper-ink)}
+dialog .btn:hover{background:var(--paper-ink);color:var(--paper)}
+dialog .btn.primary{background:var(--paper-ink);color:var(--paper)}
+dialog .btn.primary:hover{background:transparent;color:var(--paper-ink)}
+dialog .btn:disabled:hover{background:transparent;color:var(--paper-ink)}
+.dlg-head{padding:14px 18px 12px;border-bottom:2px solid var(--paper-ink)}
+.bracket{font:700 17px var(--mono);white-space:pre}
+.dlg-head .idline{margin-top:6px;display:flex;gap:8px;align-items:center;word-break:break-all;font:12px var(--mono)}
+.dlg-head .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--paper-3)}
+.dlg-body{padding:16px 18px;display:grid;gap:18px;max-height:62vh;overflow:auto}
+.group{border-top:1px solid #c9c8c1;padding-top:10px}
+.group > .lbl{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.frow{display:grid;grid-template-columns:78px 130px 1fr;align-items:center;gap:8px;font:11px var(--mono);margin-bottom:6px}
+.frow .k{font-weight:700;text-transform:uppercase;letter-spacing:.08em;overflow:hidden;text-overflow:ellipsis}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.virtues{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.vbtn{border:1px solid var(--paper-ink);background:transparent;padding:8px 10px;text-align:left;cursor:pointer;border-radius:0}
+.vbtn b{display:block;font:700 12px var(--sans)}
+.vbtn span{font:11px var(--mono);color:var(--paper-3)}
+.vbtn[aria-pressed="true"]{background:var(--paper-ink);color:var(--paper)}
+.vbtn[aria-pressed="true"] span{color:#c9c8c1}
+.dlg-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid #c9c8c1}
+.saved{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--paper-3);align-self:center}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sgrid .full{grid-column:1/-1}
+dialog .note{color:var(--paper-3)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--paper);color:var(--paper-ink);font:12px var(--mono);padding:10px 14px;display:none;z-index:60;box-shadow:5px 5px 0 rgba(0,0,0,.4)}
+.print-only{display:none}
+
+@media (max-width:980px){
+  .boxes{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .wrap{padding:14px 14px 48px}
+  .mast-grid{grid-template-columns:1fr;gap:22px}
+  .callout::after{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid var(--rule)}
+  .months{grid-template-columns:repeat(2,1fr)}
+  .dich,.logica,.two,.sgrid{grid-template-columns:1fr}
+  .virtues{grid-template-columns:repeat(2,1fr)}
+  .principia{grid-template-columns:repeat(2,1fr)}
+  .sec-head{grid-template-columns:18px 30px 1fr}
+  .sec-desc{grid-column:1/-1;justify-self:start;text-align:left;max-width:none;margin-top:8px}
+  .track{grid-template-columns:1fr;gap:10px}
+  .boxes{grid-template-columns:repeat(2,1fr)}
+  .boxes::before{display:none}
+  .trow{grid-template-columns:110px 1fr 36px}
+  .frow{grid-template-columns:64px 1fr}
+  .frow input{grid-column:1/-1}
+  .legend .hint{margin-left:0}
+}
+@media print{
+  @page{margin:12mm}
+  :root{--bg:#fff;--bg-2:#fff;--ink:#0a0a0a;--ink-2:#333;--ink-3:#666;--line:#888;--rule:#ccc;--fut:#d4d4cf;--add:#ecece8}
+  html,body{background:#fff;color:#0a0a0a}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print,dialog,#tip,#toast,.toolbar,.year,#grid-over,.callout::after{display:none!important}
+  .print-only{display:block}
+  .wrap{max-width:none;padding:0}
+  .sec{margin-top:22px;break-inside:avoid-page}
+  .sec.ledger-sec{break-inside:auto}
+  canvas{width:100%!important;height:auto!important}
+  #grid-wrap{overflow:visible}
+  .ledger-wrap{max-height:none;overflow:visible}
+  .ledger th{position:static}
+  .callout{box-shadow:none;border:1px solid #888}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="mast-top">
+    <span>Descriptio Stoica · Vol. I</span>
+    <span class="sync" id="sync" data-s="local" role="status"><i></i><span id="sync-t">Browser only</span></span>
+    <span id="mast-today">Hodie</span>
+  </div>
+  <div class="mast-grid">
+    <aside class="callout" aria-label="Epigraph">
+      <b>Epistulae Morales, I</b>
+      <p>“Omnia, Lucili, aliena sunt; tempus tantum nostrum est.”</p>
+      <p>Nothing, Lucilius, is ours except time. Seneca</p>
+    </aside>
+    <div class="mast-title">
+      <h1>Schema<br>Stoicum</h1>
+      <p class="by">a Stoic schematic of one human life</p>
+      <p class="by2" id="mast-name">memento mori</p>
+    </div>
+  </div>
+  <canvas id="ticker" class="display" role="img" aria-label="Memento mori"></canvas>
+  <div class="toolbar no-print">
+    <button class="btn primary" id="btn-today" type="button">Record today ›</button>
+    <button class="btn" id="btn-settings" type="button">Vita · Settings</button>
+    <button class="btn" id="btn-print" type="button">Print / PDF</button>
+    <button class="btn" id="btn-json" type="button">Export JSON</button>
+  </div>
+  <div class="print-only mono" id="print-meta" style="margin-top:8px;font-size:11px"></div>
+</header>
+
+<!-- ===================== SCHEMA ===================== -->
+<section class="sec" id="schema" aria-labelledby="schema-h">
+  <div class="sec-head" style="--c:var(--c-sch)">
+    <span class="dot"></span><span class="ln"></span>
+    <div class="sec-title" id="schema-h"><span class="num">§ 0</span>Schema<small>Tripartita philosophia · the structure of this page</small></div>
+    <div class="sec-desc">The Stoics divided philosophy into three linked disciplines. Each track below is one of them, and each leads to a section of this page.</div>
+  </div>
+  <div class="schema">
+    <div class="root-node"><b>PHILOSOPHIA</b><span>Secundum naturam vivere: live according to nature</span></div>
+    <div class="tracks">
+      <div class="track" style="--c:var(--c-log)">
+        <a class="track-label" href="#logica"><span class="dot"></span><span><b>LOGICA</b><span>Ratio · clear thinking · § III</span></span></a>
+        <div class="boxes">
+          <div class="box"><span class="n">1.1</span><b>Ratio / Logos</b><p>The order that governs all things.</p></div>
+          <div class="box"><span class="n">1.2</span><b>Index</b><p>Named attributes recorded for each day.</p></div>
+          <div class="box"><span class="n">1.3</span><b>Identitas</b><p>Every day has a unique, permanent ID.</p></div>
+          <div class="box"><span class="n">1.4</span><b>Quaestio</b><p>Search the days by any index.</p></div>
+          <div class="box"><span class="n">1.5</span><b>Tabula</b><p>The ledger of recorded days.</p></div>
+        </div>
+      </div>
+      <div class="track" style="--c:var(--c-phys)">
+        <a class="track-label" href="#physica"><span class="dot"></span><span><b>PHYSICA</b><span>Natura · the order of nature · § I</span></span></a>
+        <div class="boxes">
+          <div class="box"><span class="n">2.1</span><b>Tempus</b><p>Years, months, days: one disc each.</p></div>
+          <div class="box"><span class="n">2.2</span><b>Memento mori</b><p>The countdown to your expected terminus.</p></div>
+          <div class="box"><span class="n">2.3</span><b>Annus</b><p>Any year opened as twelve months.</p></div>
+          <div class="box"><span class="n">2.4</span><b>Sympatheia</b><p>Each day connected to the whole.</p></div>
+        </div>
+      </div>
+      <div class="track" style="--c:var(--c-eth)">
+        <a class="track-label" href="#ethica"><span class="dot"></span><span><b>ETHICA</b><span>Mores · how to live · § II</span></span></a>
+        <div class="boxes">
+          <div class="box"><span class="n">3.1</span><b>Virtus</b><p>The sole good: summum bonum.</p></div>
+          <div class="box"><span class="n">3.2</span><b>Prudentia</b><p>Wisdom; practical judgment.</p></div>
+          <div class="box"><span class="n">3.3</span><b>Iustitia</b><p>Justice; duty to others.</p></div>
+          <div class="box"><span class="n">3.4</span><b>Fortitudo</b><p>Courage; endurance.</p></div>
+          <div class="box"><span class="n">3.5</span><b>Temperantia</b><p>Temperance; self-control.</p></div>
+          <div class="box"><span class="n">3.6</span><b>Dichotomia</b><p>What is, and is not, in our power.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PHYSICA ===================== -->
+<section class="sec" id="physica" aria-labelledby="physica-h">
+  <div class="sec-head" style="--c:var(--c-phys)">
+    <span class="dot"></span><span class="ln"></span>
+    <div class="sec-title" id="physica-h"><span class="num">§ I</span>Physica<small>Natura · tempus · the span of a life</small></div>
+    <div class="sec-desc">Each block is one year. Each year holds twelve months, and each month holds its days, one disc per day.</div>
+  </div>
+
+  <canvas id="cd-display" class="display" role="img" aria-label="Countdown"></canvas>
+  <div class="cd-cap"><span>Dies reliqui · horae : minuta : secunda</span><span id="cd-term">Terminus —</span></div>
+  <div class="sr" aria-live="polite" id="cd-live"></div>
+
+  <div class="stats" role="group" aria-label="Life statistics">
+    <div class="stat"><span class="lbl">Aetas · age</span><output id="s-age">—</output></div>
+    <div class="stat"><span class="lbl">Dies vitae · days lived</span><output id="s-lived">—</output></div>
+    <div class="stat"><span class="lbl">Dies reliqui · days left</span><output id="s-left">—</output></div>
+    <div class="stat"><span class="lbl">Hebdomades · weeks left</span><output id="s-weeks">—</output></div>
+    <div class="stat"><span class="lbl">Pars acta · share lived</span><output id="s-pct">—</output></div>
+  </div>
+  <div class="pbar" id="pbar" aria-hidden="true"></div>
+
+  <div class="legend">
+    <span><i class="sw"></i>Actum · lived</span>
+    <span><i class="sw today"></i>Hodie · today</span>
+    <span><i class="sw fut"></i>Futurum · to come</span>
+    <span><i class="sw add"></i>Additum · beyond expectancy</span>
+    <span><i class="sw rec"></i>Inscriptum · recorded</span>
+    <span class="hint no-print">Hover a disc for its date and ID. Click it to open that year. Arrow keys move day by day.</span>
+  </div>
+  <div id="grid-wrap">
+    <div class="empty" id="grid-empty" hidden>Set a date of birth in <b>Vita · Settings</b> to draw the grid.</div>
+    <div class="grid-stack">
+      <canvas id="grid-base" aria-hidden="true"></canvas>
+      <canvas id="grid-over" tabindex="0" role="application" aria-label="Life grid. Use arrow keys to move between days and Enter to open the year."></canvas>
+    </div>
+  </div>
+  <div class="sr" aria-live="polite" id="grid-live"></div>
+  <div class="year" id="year" hidden></div>
+</section>
+
+<!-- ===================== ETHICA ===================== -->
+<section class="sec" id="ethica" aria-labelledby="ethica-h">
+  <div class="sec-head" style="--c:var(--c-eth)">
+    <span class="dot"></span><span class="ln"></span>
+    <div class="sec-title" id="ethica-h"><span class="num">§ II</span>Ethica<small>Mores · virtus · quae in nostra potestate sunt</small></div>
+    <div class="sec-desc">Each day's record asks what was in your power, what wasn't, and which virtues you practiced.</div>
+  </div>
+  <div class="dich">
+    <div><h3>In nostra potestate</h3><p>Within our power: judgments, intentions, desires, aversions.</p></div>
+    <div><h3>Non in nostra potestate</h3><p>Outside our power: body, property, reputation, external events.</p></div>
+    <div><h3>Indifferentia</h3><p>Adiaphora: neither good nor bad in themselves. Preferred (commoda) or dispreferred (incommoda).</p></div>
+  </div>
+  <div class="tally" id="tally"></div>
+  <div class="ethica-foot">
+    <span id="ethica-sum" class="muted"></span>
+    <button class="btn no-print" id="btn-today-2" type="button">Record today ›</button>
+  </div>
+</section>
+
+<!-- ===================== LOGICA ===================== -->
+<section class="sec ledger-sec" id="logica" aria-labelledby="logica-h">
+  <div class="sec-head" style="--c:var(--c-log)">
+    <span class="dot"></span><span class="ln"></span>
+    <div class="sec-title" id="logica-h"><span class="num">§ III</span>Logica<small>Ratio · indices · tabula</small></div>
+    <div class="sec-desc">Every attribute is an index. Every day has an ID: its date plus a 26-digit random number.</div>
+  </div>
+  <div class="logica no-print">
+    <div class="panel">
+      <h3>Indices <span>attributes shared by every day</span></h3>
+      <div id="index-list"></div>
+      <div class="row" style="margin-top:10px">
+        <input id="index-new" placeholder="New index, e.g. Work, Companion, Weather" aria-label="New index name" style="flex:1">
+        <button class="btn" id="index-add" type="button">+ Index</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Quaestio <span>highlight days on the grid</span></h3>
+      <div class="qrow">
+        <select id="q-key" aria-label="Index to search"></select>
+        <input id="q-val" list="q-vals" placeholder="Value, e.g. Fresno" aria-label="Value to match">
+        <datalist id="q-vals"></datalist>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="q-go" type="button">Highlight</button>
+        <button class="btn" id="q-rec" type="button">All recorded days</button>
+        <button class="btn" id="q-clear" type="button">Clear</button>
+        <span id="q-out" class="mono muted" style="font-size:11px"></span>
+      </div>
+      <h3 style="margin-top:18px">Data <span id="data-where">stored in this browser</span></h3>
+      <div class="row">
+        <button class="btn" id="d-json" type="button">Export JSON</button>
+        <button class="btn" id="d-csv" type="button">Export CSV</button>
+        <button class="btn" id="d-png" type="button">Grid PNG</button>
+        <button class="btn" id="d-import" type="button">Import JSON</button>
+        <input type="file" id="d-file" accept="application/json,.json" hidden>
+      </div>
+      <p class="note" id="data-note" style="margin:10px 0 0"></p>
+    </div>
+  </div>
+  <div class="ledger-wrap">
+    <table class="ledger" id="ledger"></table>
+  </div>
+</section>
+
+<footer>
+  <div class="principia">
+    <div><b>Secundum naturam vivere</b><span>Live in accordance with nature, that is, reason.</span></div>
+    <div><b>Ratio / Logos</b><span>The universal reason that orders the cosmos.</span></div>
+    <div><b>Sympatheia</b><span>Cognatio rerum: all things are interconnected.</span></div>
+    <div><b>Tranquillitas animi</b><span>Peace of mind; emotional equanimity.</span></div>
+    <div><b>Premeditatio malorum</b><span>Rehearse adversity to meet it calmly.</span></div>
+    <div><b>Memento mori</b><span>Remember that you must die.</span></div>
+    <div><b>Amor fati</b><span>Love your fate; embrace whatever happens.</span></div>
+    <div><b>Summum bonum</b><span>Virtue is the only true good.</span></div>
+  </div>
+  <div class="colophon"><span>Schema Stoicum · Descriptio Stoica</span><span id="colo-id">—</span><span id="colo-mode">—</span></div>
+</footer>
+</div>
+
+<!-- Day record -->
+<dialog id="day-dlg" aria-labelledby="day-bracket">
+  <div class="dlg-head">
+    <div class="bracket" id="day-bracket"></div>
+    <div class="idline"><span>ID</span><span id="day-id"></span><button class="btn small" id="day-copy" type="button">Copy</button></div>
+    <div class="meta" id="day-meta"></div>
+  </div>
+  <div class="dlg-body" id="day-body"></div>
+  <div class="dlg-foot">
+    <div class="row">
+      <button class="btn" id="day-prev" type="button">‹ Prior day</button>
+      <button class="btn" id="day-next" type="button">Next day ›</button>
+    </div>
+    <span class="saved" id="day-saved"></span>
+    <div class="row">
+      <button class="btn" id="day-clear" type="button">Clear record</button>
+      <button class="btn primary" id="day-close" type="button">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Settings -->
+<dialog id="set-dlg" aria-labelledby="set-h">
+  <form method="dialog" id="set-form">
+    <div class="dlg-head"><div class="bracket" id="set-h">┌─ [ VITA | SETTINGS ]</div>
+      <div class="meta"><span>The finite parameters of one life</span></div></div>
+    <div class="dlg-body">
+      <div class="sgrid">
+        <label class="full"><span class="lbl">Nomen <small>name shown in the masthead (optional)</small></span><input id="set-name" maxlength="60" autocomplete="off"></label>
+        <label><span class="lbl">Dies natalis <small>date of birth</small></span><input id="set-birth" type="date" required></label>
+        <label><span class="lbl">Expectatio <small>life expectancy, in years</small></span><input id="set-exp" type="number" min="1" max="120" step="1" required></label>
+        <label><span class="lbl">Spatium <small>years shown on the grid (100–120)</small></span><input id="set-span" type="number" min="100" max="120" step="1" required></label>
+        <label><span class="lbl">Semen <small>random seed behind every day ID</small></span><input id="set-seed" readonly></label>
+        <p class="note full" style="margin:0">The countdown runs to your date of birth plus your life expectancy. Days after that point appear as <i>Additum</i>, time beyond what you expected. Every day's ID comes from its date and this seed, so IDs never change. The seed is included in exports.</p>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <span class="saved" id="set-err"></span>
+      <div class="row">
+        <button class="btn" value="cancel" id="set-cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" id="set-save" value="save">Save</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* ============================================================
+   Schema Stoicum: a Memento Mori life schematic
+   Storage: the server API (api/...) when available,
+   otherwise this browser's localStorage ("schemaStoicum.v1").
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const STORE = 'schemaStoicum.v1';
+const MONO = getComputedStyle(document.documentElement).getPropertyValue('--mono');
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAL = {
+  screen:{ lived:'#ecebe5', fut:'#262b35', add:'#161920', core:'#0c0e13', futCore:'#f39a2b', qOn:'#f39a2b', qLived:'#464b55', qFut:'#1b1f27', label:'#ecebe5', label2:'#7d818b', ring:'#f39a2b', hover:'#ecebe5', bg:'#0c0e13' },
+  print: { lived:'#0a0a0a', fut:'#d4d4cf', add:'#ecece8', core:'#ffffff', futCore:'#0a0a0a', qOn:'#0a0a0a', qLived:'#c4c4bf', qFut:'#efefeb', label:'#0a0a0a', label2:'#6b6b68', ring:'#0a0a0a', hover:'#0a0a0a', bg:'#ffffff' }};
+let pal = PAL.screen;
+const MONTHS_LA = ['Ianuarius','Februarius','Martius','Aprilis','Maius','Iunius','Iulius','Augustus','September','October','November','December'];
+const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS_LA = ['Dies Solis','Dies Lunae','Dies Martis','Dies Mercurii','Dies Iovis','Dies Veneris','Dies Saturni'];
+const DAYS_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const WD = ['SO','LU','MA','ME','IO','VE','SA'];
+const VIRTUES = [
+  {k:'prudentia',  la:'Prudentia',  en:'Wisdom · judgment'},
+  {k:'iustitia',   la:'Iustitia',   en:'Justice · duty'},
+  {k:'fortitudo',  la:'Fortitudo',  en:'Courage · endurance'},
+  {k:'temperantia',la:'Temperantia',en:'Temperance · restraint'}];
+const TEXTS = [
+  {k:'inPower',     la:'In nostra potestate',      en:'What was in my power today: my judgments, intentions, choices'},
+  {k:'notInPower',  la:'Non in nostra potestate',  en:'What was not: events, other people, outcomes'},
+  {k:'premeditatio',la:'Premeditatio malorum',     en:'What might go wrong, and how I would meet it'},
+  {k:'notes',       la:'Commentarium · Amor fati', en:'What happened, and what I accept'}];
+
+/* ---------- utilities ---------- */
+const pad = n => String(n).padStart(2, '0');
+const ymd = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;            // m is 0-based
+const parseYmd = s => { const r = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return r ? [+r[1], +r[2] - 1, +r[3]] : null; };
+const dn = (y, m, d) => Math.round(Date.UTC(y, m, d) / 864e5);
+const fromDn = n => { const t = new Date(n * 864e5); return [t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()]; };
+const dim = (y, m) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+const weekday = (y, m, d) => new Date(Date.UTC(y, m, d)).getUTCDay();
+const todayParts = () => { const t = new Date(); return [t.getFullYear(), t.getMonth(), t.getDate()]; };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n.toLocaleString('en-US');
+function roman(n){ const t=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]; let s=''; for (const [v,r] of t) while (n >= v) { s += r; n -= v; } return s; }
+let toastT; function toast(msg){ const t=$('#toast'); t.textContent=msg; t.style.display='block'; clearTimeout(toastT); toastT=setTimeout(()=>t.style.display='none', 2800); }
+function download(name, blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000); }
+
+/* ---------- state ---------- */
+function newSeed(){ const a = new Uint32Array(4); crypto.getRandomValues(a); return [...a].map(x => x.toString(16).padStart(8, '0')).join(''); }
+function defaultState(){ return { version:1, settings:{ name:'', birth:'', expectancy:80, span:100, indexKeys:['Location','Home'], seed:newSeed() }, days:{} }; }
+function clampInt(v, lo, hi, dflt){ v = parseInt(v, 10); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : dflt; }
+function normalize(s){
+  const d = defaultState();
+  s.settings = Object.assign(d.settings, s.settings || {});
+  if (!Array.isArray(s.settings.indexKeys)) s.settings.indexKeys = ['Location','Home'];
+  s.days = (s.days && typeof s.days === 'object') ? s.days : {};
+  for (const [k, r] of Object.entries(s.days)) {
+    if (!parseYmd(k) || !r || typeof r !== 'object') { delete s.days[k]; continue; }
+    delete r.id;
+    for (const key of Object.keys(r.idx || {})) if (!s.settings.indexKeys.includes(key)) s.settings.indexKeys.push(key);
+  }
+  s.settings.span = clampInt(s.settings.span, 100, 120, 100);
+  s.settings.expectancy = clampInt(s.settings.expectancy, 1, s.settings.span, 80);
+  s.version = 1;
+  return s;
+}
+function loadLocal(){ try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && s.settings) return normalize(s); } catch (e) {} return null; }
+let state = defaultState();
+
+/* ---------- persistence: server API or localStorage ---------- */
+const store = { mode:'local', dirtyAll:false, dirtySettings:false, dirtyDays:new Set(), busy:false, retryT:0 };
+function setSync(s, text){ const el = $('#sync'); el.dataset.s = s; $('#sync-t').textContent = text; }
+async function api(method, path, body){
+  const r = await fetch(path, { method, headers: body ? { 'Content-Type':'application/json' } : {}, body: body ? JSON.stringify(body) : undefined, cache:'no-store' });
+  if (!r.ok) throw new Error(`${method} ${path}: ${r.status}`);
+  return r.json();
+}
+function persist(kind, ds){
+  if (store.mode === 'local') {
+    try { localStorage.setItem(STORE, JSON.stringify(state)); setSync('local', 'Browser only'); }
+    catch (e) { setSync('error', 'Not saved'); toast('Could not save in this browser. Export JSON to keep your data.'); }
+    return;
+  }
+  if (kind === 'all') store.dirtyAll = true;
+  else if (kind === 'settings') store.dirtySettings = true;
+  else store.dirtyDays.add(ds);
+  flush();
+}
+function pending(){ return store.dirtyAll || store.dirtySettings || store.dirtyDays.size > 0; }
+async function flush(){
+  if (store.busy || store.mode !== 'server') return;
+  store.busy = true; clearTimeout(store.retryT); setSync('saving', 'Saving…');
+  try {
+    while (pending()) {
+      if (store.dirtyAll) {
+        store.dirtyAll = false; store.dirtySettings = false; store.dirtyDays.clear();
+        try { await api('PUT', 'api/state', { settings: state.settings, days: state.days }); }
+        catch (e) { store.dirtyAll = true; throw e; }
+        continue;
+      }
+      if (store.dirtySettings) {
+        store.dirtySettings = false;
+        try { await api('PUT', 'api/settings', state.settings); }
+        catch (e) { store.dirtySettings = true; throw e; }
+        continue;
+      }
+      const ds = store.dirtyDays.values().next().value; store.dirtyDays.delete(ds);
+      try { state.days[ds] ? await api('PUT', `api/days/${ds}`, state.days[ds]) : await api('DELETE', `api/days/${ds}`); }
+      catch (e) { store.dirtyDays.add(ds); throw e; }
+    }
+    setSync('saved', 'Server · saved');
+  } catch (e) {
+    setSync('error', 'Unsaved · retrying'); store.retryT = setTimeout(flush, 5000);
+  } finally { store.busy = false; }
+}
+addEventListener('beforeunload', e => { if (store.mode === 'server' && pending()) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- day IDs: date + 26 random digits (seeded, stable) ---------- */
+function cyrb128(str){ let h1=1779033703,h2=3144134277,h3=1013904242,h4=2773480762; for (let i=0,k;i<str.length;i++){ k=str.charCodeAt(i); h1=h2^Math.imul(h1^k,597399067); h2=h3^Math.imul(h2^k,2869860233); h3=h4^Math.imul(h3^k,951274213); h4=h1^Math.imul(h4^k,2716044179);} h1=Math.imul(h3^(h1>>>18),597399067); h2=Math.imul(h4^(h2>>>22),2869860233); h3=Math.imul(h1^(h3>>>17),951274213); h4=Math.imul(h2^(h4>>>19),2716044179); h1^=(h2^h3^h4); h2^=h1; h3^=h1; h4^=h1; return [h1>>>0,h2>>>0,h3>>>0,h4>>>0]; }
+function sfc32(a,b,c,d){ return () => { a>>>=0;b>>>=0;c>>>=0;d>>>=0; let t=(a+b)|0; a=b^(b>>>9); b=(c+(c<<3))|0; c=(c<<21)|(c>>>11); d=(d+1)|0; t=(t+d)|0; c=(c+t)|0; return (t>>>0)/4294967296; }; }
+const idCache = new Map();
+function dayId(ds){
+  let v = idCache.get(ds); if (v) return v;
+  const r = sfc32(...cyrb128(state.settings.seed + '|' + ds));
+  for (let i = 0; i < 12; i++) r();
+  let s = ''; for (let i = 0; i < 26; i++) s += Math.floor(r() * 10);
+  v = `${ds}-${s}`; idCache.set(ds, v); return v;
+}
+
+/* ---------- life model ---------- */
+function life(){
+  const s = state.settings, b = parseYmd(s.birth); if (!b) return null;
+  const [by, bm, bd] = b, t = todayParts(), term = new Date(by + s.expectancy, bm, bd);
+  return { by, bm, bd, birthDn: dn(by, bm, bd), birthDate: new Date(by, bm, bd), today: t, todayDn: dn(...t),
+           termDate: term, termDn: dn(term.getFullYear(), term.getMonth(), term.getDate()),
+           span: s.span, lastDn: dn(by + s.span - 1, 11, 31) };
+}
+function ageAt(L, y, m, d){ return y - L.by - ((m < L.bm || (m === L.bm && d < L.bd)) ? 1 : 0); }
+function status(L, n){ return n < L.todayDn ? 'lived' : n === L.todayDn ? 'today' : n < L.termDn ? 'future' : 'add'; }
+const STATUS_LA = { lived:'Actum · lived', today:'Hodie · today', future:'Futurum · to come', add:'Additum · beyond expectancy' };
+function isEmptyRec(r){ if (!r) return true; if (r.virtues && r.virtues.length) return false; if (r.idx && Object.values(r.idx).some(v => v)) return false; return !TEXTS.some(t => r[t.k]); }
+
+/* ---------- flip-disc display ---------- */
+const FONT = {
+'0':['01110','10001','10011','10101','11001','10001','01110'],'1':['00100','01100','00100','00100','00100','00100','01110'],
+'2':['01110','10001','00001','00010','00100','01000','11111'],'3':['11111','00010','00100','00010','00001','10001','01110'],
+'4':['00010','00110','01010','10010','11111','00010','00010'],'5':['11111','10000','11110','00001','00001','10001','01110'],
+'6':['00110','01000','10000','11110','10001','10001','01110'],'7':['11111','00001','00010','00100','01000','01000','01000'],
+'8':['01110','10001','10001','01110','10001','10001','01110'],'9':['01110','10001','10001','01111','00001','00010','01100'],
+':':['00000','01100','01100','00000','01100','01100','00000'],'.':['00000','00000','00000','00000','00000','01100','01100'],
+'-':['00000','00000','00000','11111','00000','00000','00000'],'+':['00000','00100','00100','11111','00100','00100','00000'],
+'A':['01110','10001','10001','11111','10001','10001','10001'],'B':['11110','10001','10001','11110','10001','10001','11110'],
+'C':['01110','10001','10000','10000','10000','10001','01110'],'D':['11100','10010','10001','10001','10001','10010','11100'],
+'E':['11111','10000','10000','11110','10000','10000','11111'],'F':['11111','10000','10000','11110','10000','10000','10000'],
+'G':['01110','10001','10000','10111','10001','10001','01111'],'H':['10001','10001','10001','11111','10001','10001','10001'],
+'I':['01110','00100','00100','00100','00100','00100','01110'],'J':['00111','00010','00010','00010','00010','10010','01100'],
+'K':['10001','10010','10100','11000','10100','10010','10001'],'L':['10000','10000','10000','10000','10000','10000','11111'],
+'M':['10001','11011','10101','10101','10001','10001','10001'],'N':['10001','10001','11001','10101','10011','10001','10001'],
+'O':['01110','10001','10001','10001','10001','10001','01110'],'P':['11110','10001','10001','11110','10000','10000','10000'],
+'Q':['01110','10001','10001','10001','10101','10010','01101'],'R':['11110','10001','10001','11110','10100','10010','10001'],
+'S':['01111','10000','10000','01110','00001','00001','11110'],'T':['11111','00100','00100','00100','00100','00100','00100'],
+'U':['10001','10001','10001','10001','10001','10001','01110'],'V':['10001','10001','10001','10001','10001','01010','00100'],
+'W':['10001','10001','10001','10101','10101','10101','01010'],'X':['10001','10001','01010','00100','01010','10001','10001'],
+'Y':['10001','10001','10001','01010','00100','00100','00100'],'Z':['11111','00001','00010','00100','01000','10000','11111']};
+class DotDisplay {
+  constructor(canvas, chars, onColor){
+    this.c = canvas; this.ctx = canvas.getContext('2d'); this.onColor = onColor || '#f1efe8';
+    this.cols = chars * 6 - 1 + 4; this.rows = 11; this.n = this.cols * this.rows;
+    this.st = new Uint8Array(this.n); this.from = new Uint8Array(this.n); this.start = new Float64Array(this.n).fill(-1);
+    this.dur = REDUCED ? 0 : 240; this.raf = 0; this.resize();
+  }
+  resize(){
+    const w = this.c.clientWidth || 600, p = w / this.cols, h = Math.round(p * this.rows), dpr = devicePixelRatio || 1;
+    this.c.style.height = h + 'px'; this.c.width = Math.round(w * dpr); this.c.height = Math.round(h * dpr);
+    this.p = p; this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); this.draw(performance.now());
+  }
+  text(str, wave = 0){
+    str = String(str).toUpperCase();
+    const bits = new Uint8Array(this.n), width = str.length * 6 - 1, ox = Math.floor((this.cols - width) / 2), oy = 2;
+    [...str].forEach((ch, ci) => { const g = FONT[ch]; if (!g) return;
+      for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) if (g[r][c] === '1') { const x = ox + ci * 6 + c; if (x >= 0 && x < this.cols) bits[(oy + r) * this.cols + x] = 1; } });
+    const now = performance.now();
+    for (let i = 0; i < this.n; i++) if (bits[i] !== this.st[i]) {
+      this.from[i] = this.st[i]; this.st[i] = bits[i];
+      this.start[i] = this.dur ? now + wave * (i % this.cols) : -1;
+    }
+    this.kick();
+  }
+  draw(now){
+    const { ctx, p, cols } = this, r = p * 0.4; let busy = false;
+    ctx.fillStyle = '#050608'; ctx.fillRect(0, 0, this.c.width, this.c.height);
+    for (let i = 0; i < this.n; i++) {
+      let face = this.st[i], sx = 1;
+      if (this.start[i] >= 0) {
+        const t = (now - this.start[i]) / this.dur;
+        if (t < 0) { face = this.from[i]; busy = true; }
+        else if (t >= 1) this.start[i] = -1;
+        else { sx = Math.abs(Math.cos(Math.PI * t)); face = t < 0.5 ? this.from[i] : this.st[i]; busy = true; }
+      }
+      ctx.fillStyle = face ? this.onColor : '#1a1d24';
+      ctx.beginPath(); ctx.ellipse((i % cols + 0.5) * p, (Math.floor(i / cols) + 0.5) * p, Math.max(r * sx, 0.25), r, 0, 0, 6.2832); ctx.fill();
+    }
+    return busy;
+  }
+  kick(){ if (this.raf) return; this.raf = requestAnimationFrame(t => { this.raf = 0; if (this.draw(t)) this.kick(); }); }
+}
+const ticker = new DotDisplay($('#ticker'), 24);
+const cdDisp = new DotDisplay($('#cd-display'), 16);
+const TICKS = ['MEMENTO MORI', 'AMOR FATI', 'SCHEMA STOICUM', 'SUMMUM BONUM', 'TRANQUILLITAS ANIMI'];
+let tickI = 0; ticker.text(TICKS[0], 7);
+if (!REDUCED) setInterval(() => { tickI = (tickI + 1) % TICKS.length; ticker.text(TICKS[tickI], 7); }, 8000);
+
+/* ---------- life grid (canvas) ---------- */
+const G = { MC:7, MR:5, MG:1, MPR:6, YG:2, YPR:10, RG:3 };
+G.YW = G.MPR * G.MC + (G.MPR - 1) * G.MG;     // 47 units
+G.YH = 2 * G.MR + G.MG;                       // 11 units
+G.RW = G.YPR * G.YW + (G.YPR - 1) * G.YG;     // 488 units
+const base = $('#grid-base'), over = $('#grid-over');
+const grid = { p:0, lw:64, top:6, w:0, h:0, hover:null, cursor:null, blink:true };
+let query = null;
+
+function layoutGrid(){
+  const L = life(); $('#grid-empty').hidden = !!L; $('.grid-stack').hidden = !L;
+  if (!L) return;
+  const cw = $('#grid-wrap').clientWidth, dpr = devicePixelRatio || 1;
+  const p = Math.max((cw - grid.lw - 6) / G.RW, 1.5), rows = Math.ceil(L.span / G.YPR);
+  grid.p = p; grid.w = Math.ceil(grid.lw + G.RW * p + 6); grid.h = Math.ceil(grid.top * 2 + (rows * G.YH + (rows - 1) * G.RG) * p);
+  for (const c of [base, over]) {
+    c.style.width = grid.w + 'px'; c.style.height = grid.h + 'px';
+    c.width = Math.round(grid.w * dpr); c.height = Math.round(grid.h * dpr);
+    c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  drawBase(); drawOver();
+}
+function cellXY(yi, m, d){
+  const p = grid.p, row = Math.floor(yi / G.YPR), col = yi % G.YPR, mx = m % G.MPR, my = Math.floor(m / G.MPR), i = d - 1;
+  const xu = col * (G.YW + G.YG) + mx * (G.MC + G.MG) + (i % G.MC);
+  const yu = row * (G.YH + G.RG) + my * (G.MR + G.MG) + Math.floor(i / G.MC);
+  return [grid.lw + (xu + 0.5) * p, grid.top + (yu + 0.5) * p];
+}
+function hitCell(px, py){
+  const L = life(); if (!L) return null;
+  const xu = (px - grid.lw) / grid.p, yu = (py - grid.top) / grid.p; if (xu < 0 || yu < 0) return null;
+  const col = Math.floor(xu / (G.YW + G.YG)), rx = xu - col * (G.YW + G.YG); if (col >= G.YPR || rx >= G.YW) return null;
+  const mx = Math.floor(rx / (G.MC + G.MG)), rrx = rx - mx * (G.MC + G.MG); if (rrx >= G.MC) return null;
+  const row = Math.floor(yu / (G.YH + G.RG)), ry = yu - row * (G.YH + G.RG); if (ry >= G.YH) return null;
+  const my = Math.floor(ry / (G.MR + G.MG)), rry = ry - my * (G.MR + G.MG); if (rry >= G.MR) return null;
+  const yi = row * G.YPR + col, m = my * G.MPR + mx, d = Math.floor(rry) * G.MC + Math.floor(rrx) + 1;
+  if (yi >= L.span) return null;
+  const y = L.by + yi; if (d > dim(y, m)) return null;
+  const n = dn(y, m, d); if (n < L.birthDn) return null;
+  return { yi, y, m, d, n };
+}
+function drawBase(){
+  const L = life(); if (!L) return;
+  const ctx = base.getContext('2d'), p = grid.p, r = p * 0.4, small = p < 2.6, core = p >= 3.2;
+  ctx.clearRect(0, 0, grid.w, grid.h);
+  const rows = Math.ceil(L.span / G.YPR), fs = Math.max(9, Math.min(12, p * 4));
+  ctx.textBaseline = 'top';
+  for (let row = 0; row < rows; row++) {
+    const y0 = grid.top + row * (G.YH + G.RG) * p;
+    ctx.fillStyle = pal.label; ctx.font = `700 ${fs}px ${MONO}`; ctx.fillText(String(L.by + row * 10), 0, y0);
+    ctx.fillStyle = pal.label2; ctx.font = `${fs - 2}px ${MONO}`; ctx.fillText(`AET ${row * 10}`, 0, y0 + fs + 2);
+  }
+  for (let yi = 0; yi < L.span; yi++) {
+    const Y = L.by + yi;
+    for (let m = 0; m < 12; m++) {
+      for (let d = 1, nd = dim(Y, m); d <= nd; d++) {
+        const n = dn(Y, m, d); if (n < L.birthDn) continue;
+        const ds = ymd(Y, m, d), rec = state.days[ds], st = status(L, n), past = n <= L.todayDn;
+        ctx.fillStyle = query ? (query.has(ds) ? pal.qOn : past ? pal.qLived : pal.qFut)
+                              : (past ? pal.lived : st === 'future' ? pal.fut : pal.add);
+        const [cx, cy] = cellXY(yi, m, d);
+        if (small) ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+        else { ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.2832); ctx.fill(); }
+        if (rec && core && !query) { ctx.fillStyle = past ? pal.core : pal.futCore; ctx.beginPath(); ctx.arc(cx, cy, r * 0.42, 0, 6.2832); ctx.fill(); }
+      }
+    }
+  }
+}
+function ringAt(ctx, n, rad){
+  const L = life(), [y, m, d] = fromDn(n), [cx, cy] = cellXY(y - L.by, m, d);
+  ctx.beginPath(); ctx.arc(cx, cy, rad, 0, 6.2832); ctx.stroke();
+}
+function drawOver(){
+  const L = life(); if (!L) return;
+  const ctx = over.getContext('2d'), p = grid.p;
+  ctx.clearRect(0, 0, grid.w, grid.h);
+  if (L.todayDn <= L.lastDn && L.todayDn >= L.birthDn && grid.blink) { ctx.strokeStyle = pal.ring; ctx.lineWidth = Math.max(1.4, p * 0.4); ringAt(ctx, L.todayDn, p * 1.3); }
+  const h = grid.hover ?? grid.cursor;
+  if (h != null) {
+    const [y] = fromDn(h), yi = y - L.by, row = Math.floor(yi / G.YPR), col = yi % G.YPR;
+    ctx.strokeStyle = pal.hover; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.strokeRect(grid.lw + col * (G.YW + G.YG) * p - p * 0.6, grid.top + row * (G.YH + G.RG) * p - p * 0.6, (G.YW + 1.2) * p, (G.YH + 1.2) * p);
+    ctx.setLineDash([]); ctx.lineWidth = Math.max(1.2, p * 0.3); ringAt(ctx, h, p * 1.05);
+  }
+}
+setInterval(() => { grid.blink = !grid.blink || REDUCED; drawOver(); }, 650);
+
+function tipHTML(n){
+  const L = life(), [y, m, d] = fromDn(n), ds = ymd(y, m, d), rec = state.days[ds], w = weekday(y, m, d);
+  let h = `<b>${ds}</b> · ${DAYS_LA[w]} · ${DAYS_EN[w]}<br><span class="id">${dayId(ds)}</span><br>`;
+  h += `DIES VITAE ${fmt(n - L.birthDn + 1)} · AETAS ${ageAt(L, y, m, d)} · ${STATUS_LA[status(L, n)]}`;
+  if (rec && !isEmptyRec(rec)) {
+    for (const [k, v] of Object.entries(rec.idx || {})) if (v) h += `<br>${esc(k.toUpperCase())}: ${esc(v)}`;
+    if (rec.virtues?.length) h += `<br>VIRTUS: ${rec.virtues.map(v => VIRTUES.find(x => x.k === v)?.la).join(', ')}`;
+  }
+  return h;
+}
+function showTip(n, clientX, clientY){
+  const t = $('#tip'); t.innerHTML = tipHTML(n); t.style.display = 'block';
+  const r = t.getBoundingClientRect(); let x = clientX + 14, y = clientY + 14;
+  if (x + r.width > innerWidth - 8) x = clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = clientY - r.height - 14;
+  t.style.left = x + 'px'; t.style.top = y + 'px';
+}
+function hideTip(){ $('#tip').style.display = 'none'; }
+over.addEventListener('mousemove', e => {
+  const c = hitCell(e.offsetX, e.offsetY), n = c ? c.n : null;
+  if (n !== grid.hover) { grid.hover = n; drawOver(); }
+  if (c) showTip(n, e.clientX, e.clientY); else hideTip();
+  over.style.cursor = c ? 'pointer' : 'crosshair';
+});
+over.addEventListener('mouseleave', () => { grid.hover = null; hideTip(); drawOver(); });
+over.addEventListener('click', e => { const c = hitCell(e.offsetX, e.offsetY); if (c) { grid.cursor = c.n; openYear(c.y, c.m, c.d); } });
+over.addEventListener('keydown', e => {
+  const L = life(); if (!L) return;
+  const step = { ArrowLeft:-1, ArrowRight:1, ArrowUp:-7, ArrowDown:7, PageUp:-365, PageDown:365 }[e.key];
+  if (grid.cursor == null) grid.cursor = Math.min(Math.max(L.todayDn, L.birthDn), L.lastDn);
+  if (step) { e.preventDefault(); grid.cursor = Math.min(Math.max(grid.cursor + step, L.birthDn), L.lastDn); }
+  else if (e.key === 'Enter') { e.preventDefault(); const [y, m, d] = fromDn(grid.cursor); openYear(y, m, d); return; }
+  else if (e.key === 'Escape') { grid.cursor = null; hideTip(); drawOver(); return; }
+  else return;
+  drawOver();
+  const [y, m, d] = fromDn(grid.cursor), [cx, cy] = cellXY(y - L.by, m, d), b = over.getBoundingClientRect();
+  showTip(grid.cursor, b.left + cx, b.top + cy);
+  $('#grid-live').textContent = `${ymd(y, m, d)}, ${DAYS_EN[weekday(y, m, d)]}, ${status(L, grid.cursor)}`;
+});
+over.addEventListener('blur', hideTip);
+
+/* ---------- year view ---------- */
+let yearView = null;
+function openYear(y, m, d){
+  yearView = { y }; renderYear();
+  const el = $('#year'); el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+  const mon = el.querySelector(`[data-month="${m}"]`); if (mon) { mon.classList.remove('flash'); void mon.offsetWidth; mon.classList.add('flash'); }
+  if (d) setTimeout(() => el.querySelector(`[data-ds="${ymd(y, m, d)}"]`)?.focus({ preventScroll: true }), REDUCED ? 0 : 350);
+}
+function renderYear(){
+  const el = $('#year'), L = life();
+  if (!yearView || !L) { el.hidden = true; return; }
+  const { y } = yearView, yi = y - L.by;
+  let h = `<div class="year-head"><span><b>Annus ${roman(y)}</b> &nbsp;· ${y} · aetas ${Math.max(0, yi - 1)}–${yi}</span>
+    <span class="nav"><button class="btn small" data-yr="-1" type="button" ${yi <= 0 ? 'disabled' : ''}>‹ ${y - 1}</button>
+    <button class="btn small" data-yr="1" type="button" ${yi >= L.span - 1 ? 'disabled' : ''}>${y + 1} ›</button>
+    <button class="btn small" data-yr="close" type="button">Close ✕</button></span></div><div class="months">`;
+  for (let m = 0; m < 12; m++) {
+    h += `<div class="month" data-month="${m}"><h4>${roman(m + 1)} · ${MONTHS_LA[m]} <span>${MONTHS_EN[m].slice(0, 3)}</span></h4><div class="cal">`;
+    h += WD.map(w => `<span class="wd">${w}</span>`).join('');
+    for (let i = 0, off = weekday(y, m, 1); i < off; i++) h += '<span></span>';
+    for (let d = 1, nd = dim(y, m); d <= nd; d++) {
+      const n = dn(y, m, d), ds = ymd(y, m, d);
+      if (n < L.birthDn) { h += `<span class="void"></span>`; continue; }
+      const st = status(L, n), rec = !isEmptyRec(state.days[ds]);
+      h += `<button type="button" class="${st === 'future' ? '' : st}${rec ? ' rec' : ''}" data-ds="${ds}" aria-label="${ds}, ${DAYS_EN[weekday(y, m, d)]}, ${STATUS_LA[st]}${rec ? ', recorded' : ''}">${d}</button>`;
+    }
+    h += '</div></div>';
+  }
+  el.innerHTML = h + '</div>'; el.hidden = false;
+}
+$('#year').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.ds) return openDay(b.dataset.ds);
+  const a = b.dataset.yr; if (!a) return;
+  if (a === 'close') { yearView = null; renderYear(); over.focus(); return; }
+  yearView.y += +a; renderYear();
+});
+
+/* ---------- day record ---------- */
+let curDay = null, saveT = null;
+function openDay(ds){
+  const L = life(); if (!L) return openSettings(true);
+  const n = dn(...parseYmd(ds));
+  if (n < L.birthDn || n > L.lastDn) { toast('That day is outside this life grid.'); return; }
+  curDay = ds; renderDay();
+  const dlg = $('#day-dlg'); if (!dlg.open) dlg.showModal();
+}
+function renderDay(){
+  const L = life(), ds = curDay, [y, m, d] = parseYmd(ds), n = dn(y, m, d), w = weekday(y, m, d), rec = state.days[ds] || { idx:{}, virtues:[] };
+  $('#day-bracket').textContent = `┌─ [ DAY ${pad(d)} | ${ds} ]`;
+  $('#day-id').textContent = dayId(ds);
+  $('#day-meta').innerHTML = `<span>${DAYS_LA[w]} · ${DAYS_EN[w]}</span><span>${d} ${MONTHS_LA[m]} ${roman(y)}</span><span>Dies vitae ${fmt(n - L.birthDn + 1)} · Aetas ${ageAt(L, y, m, d)}</span><span>${STATUS_LA[status(L, n)]}</span>`;
+  const keys = state.settings.indexKeys;
+  let h = `<div class="group"><span class="lbl"><span>Indices <small>Logica: attributes of this day</small></span><button class="btn small" type="button" id="day-addidx">+ Index</button></span>`;
+  keys.forEach((k, i) => {
+    const vals = [...new Set(Object.values(state.days).map(r => r.idx?.[k]).filter(Boolean))].slice(0, 200);
+    h += `<label class="frow"><span>INDEX ${pad(i + 1)}:</span><span class="k" title="${esc(k)}">${esc(k)}</span>
+      <input data-idx="${esc(k)}" value="${esc(rec.idx?.[k] || '')}" list="dl-${i}" autocomplete="off"></label>
+      <datalist id="dl-${i}">${vals.map(v => `<option value="${esc(v)}">`).join('')}</datalist>`;
+  });
+  if (!keys.length) h += `<p class="note">No indices yet. Add one, such as Location or Home.</p>`;
+  h += `</div><div class="group"><span class="lbl"><span>Virtus <small>Ethica: which virtues did you practice?</small></span></span><div class="virtues">`;
+  for (const v of VIRTUES) h += `<button type="button" class="vbtn" data-v="${v.k}" aria-pressed="${(rec.virtues || []).includes(v.k)}"><b>${v.la}</b><span>${v.en}</span></button>`;
+  h += `</div></div><div class="group"><span class="lbl"><span>Dichotomia <small>the dichotomy of control</small></span></span><div class="two">`;
+  for (const t of TEXTS.slice(0, 2)) h += `<label><span class="lbl">${t.la} <small>${t.en}</small></span><textarea data-t="${t.k}">${esc(rec[t.k] || '')}</textarea></label>`;
+  h += `</div></div><div class="group two">`;
+  for (const t of TEXTS.slice(2)) h += `<label><span class="lbl">${t.la} <small>${t.en}</small></span><textarea data-t="${t.k}">${esc(rec[t.k] || '')}</textarea></label>`;
+  $('#day-body').innerHTML = h + `</div>`;
+  $('#day-saved').textContent = state.days[ds]?.updated ? 'Saved ' + new Date(state.days[ds].updated).toLocaleString() : 'Not yet recorded';
+  $('#day-prev').disabled = n - 1 < L.birthDn; $('#day-next').disabled = n + 1 > L.lastDn;
+}
+function collectDay(){
+  if (!curDay) return;
+  const body = $('#day-body'), rec = { idx:{}, virtues:[] };
+  body.querySelectorAll('[data-idx]').forEach(i => { const v = i.value.trim(); if (v) rec.idx[i.dataset.idx] = v; });
+  body.querySelectorAll('[data-v]').forEach(b => { if (b.getAttribute('aria-pressed') === 'true') rec.virtues.push(b.dataset.v); });
+  body.querySelectorAll('[data-t]').forEach(t => { const v = t.value.trim(); if (v) rec[t.dataset.t] = v; });
+  const had = !!state.days[curDay];
+  if (isEmptyRec(rec)) { delete state.days[curDay]; if (!had) { $('#day-saved').textContent = 'Empty: nothing stored'; return; } }
+  else { rec.updated = new Date().toISOString(); state.days[curDay] = rec; }
+  persist('day', curDay);
+  $('#day-saved').textContent = state.days[curDay] ? 'Saved ' + new Date().toLocaleTimeString() : 'Record cleared';
+}
+function scheduleSave(){ clearTimeout(saveT); $('#day-saved').textContent = 'Saving…'; saveT = setTimeout(() => { saveT = null; collectDay(); refreshData(); }, 400); }
+function flushSave(){ if (saveT) { clearTimeout(saveT); saveT = null; collectDay(); refreshData(); } }
+$('#day-body').addEventListener('input', scheduleSave);
+$('#day-body').addEventListener('click', e => {
+  const v = e.target.closest('[data-v]');
+  if (v) { v.setAttribute('aria-pressed', v.getAttribute('aria-pressed') !== 'true'); scheduleSave(); return; }
+  if (e.target.closest('#day-addidx')) {
+    flushSave();
+    const name = (prompt('Name of the new index (for example Location, Home, Work, Companion):') || '').trim();
+    if (!name) return;
+    if (state.settings.indexKeys.includes(name)) { toast('That index already exists.'); return; }
+    state.settings.indexKeys.push(name); persist('settings'); renderDay(); renderLogica();
+  }
+});
+function stepDay(k){ flushSave(); const [y, m, d] = parseYmd(curDay); curDay = ymd(...fromDn(dn(y, m, d) + k)); renderDay(); }
+$('#day-prev').onclick = () => stepDay(-1);
+$('#day-next').onclick = () => stepDay(1);
+$('#day-copy').onclick = async () => { try { await navigator.clipboard.writeText(dayId(curDay)); toast('ID copied'); } catch { toast('Copy failed; select the ID by hand.'); } };
+$('#day-clear').onclick = () => {
+  if (!state.days[curDay] || !confirm(`Clear everything recorded for ${curDay}?`)) return;
+  clearTimeout(saveT); saveT = null; delete state.days[curDay]; persist('day', curDay); renderDay(); refreshData();
+};
+$('#day-close').onclick = () => $('#day-dlg').close();
+$('#day-dlg').addEventListener('close', () => { flushSave(); curDay = null; });
+
+/* ---------- settings ---------- */
+function openSettings(required){
+  const s = state.settings;
+  $('#set-name').value = s.name; $('#set-birth').value = s.birth; $('#set-exp').value = s.expectancy;
+  $('#set-span').value = s.span; $('#set-seed').value = s.seed; $('#set-err').textContent = '';
+  $('#set-cancel').hidden = !!required && !life();
+  if (!$('#set-dlg').open) $('#set-dlg').showModal();
+}
+$('#set-dlg').addEventListener('cancel', e => { if (!life()) e.preventDefault(); });
+$('#set-form').addEventListener('submit', e => {
+  if (e.submitter?.value !== 'save') return;
+  const birth = $('#set-birth').value, b = parseYmd(birth);
+  if (!b || b[0] < 1900) { e.preventDefault(); $('#set-err').textContent = 'Enter a valid date of birth.'; return; }
+  if (dn(...b) > dn(...todayParts())) { e.preventDefault(); $('#set-err').textContent = 'Date of birth is in the future.'; return; }
+  const s = state.settings;
+  s.name = $('#set-name').value.trim(); s.birth = birth;
+  s.span = clampInt($('#set-span').value, 100, 120, 100);
+  s.expectancy = clampInt($('#set-exp').value, 1, s.span, 80);
+  persist('settings'); yearView = null; query = null; refreshAll();
+});
+
+/* ---------- ethica ---------- */
+function renderEthica(){
+  const recs = Object.values(state.days), counts = VIRTUES.map(v => recs.filter(r => r.virtues?.includes(v.k)).length);
+  const max = Math.max(1, ...counts);
+  $('#tally').innerHTML = VIRTUES.map((v, i) => {
+    const on = Math.round(counts[i] / max * 40);
+    return `<div class="trow"><b>${v.la}<span>${v.en.split(' · ')[0]}</span></b>
+      <div class="dots" aria-hidden="true">${'<i class="on"></i>'.repeat(on)}${'<i></i>'.repeat(40 - on)}</div><span class="n">${counts[i]}</span></div>`;
+  }).join('');
+  const dich = recs.filter(r => r.inPower || r.notInPower).length, prem = recs.filter(r => r.premeditatio).length;
+  $('#ethica-sum').textContent = `${fmt(recs.length)} days recorded · ${fmt(dich)} with notes on control · ${fmt(prem)} with premeditatio`;
+}
+
+/* ---------- logica ---------- */
+function renderLogica(){
+  const keys = state.settings.indexKeys;
+  $('#index-list').innerHTML = keys.map((k, i) => `<div class="irow"><span>INDEX ${pad(i + 1)}</span>
+    <input value="${esc(k)}" data-ren="${i}" aria-label="Rename index ${esc(k)}">
+    <button class="btn small" data-up="${i}" type="button" ${i === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
+    <button class="btn small" data-down="${i}" type="button" ${i === keys.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
+    <button class="btn small" data-del="${i}" type="button" aria-label="Delete index ${esc(k)}">✕</button></div>`).join('') || '<p class="note">No indices.</p>';
+  const sel = $('#q-key'), prev = sel.value;
+  sel.innerHTML = keys.map(k => `<option>${esc(k)}</option>`).join('');
+  if (keys.includes(prev)) sel.value = prev;
+  fillQVals(); renderLedger();
+  $('#colo-id').textContent = 'Semen ' + state.settings.seed.slice(0, 8) + '…';
+  const srv = store.mode === 'server';
+  $('#data-where').textContent = srv ? 'stored on the server' : 'stored in this browser';
+  $('#data-note').textContent = srv
+    ? 'Records are saved to the server database (SQLite, in the container volume). Export JSON for an extra backup.'
+    : 'Records are saved in this browser’s local storage. Export JSON regularly as a backup; clearing browser data erases them. Run the container to store them on a server.';
+  $('#colo-mode').textContent = srv ? 'Server edition' : 'Single-file edition';
+}
+function fillQVals(){
+  const k = $('#q-key').value;
+  $('#q-vals').innerHTML = [...new Set(Object.values(state.days).map(r => r.idx?.[k]).filter(Boolean))].map(v => `<option value="${esc(v)}">`).join('');
+}
+$('#q-key').onchange = fillQVals;
+$('#index-list').addEventListener('change', e => {
+  const i = e.target.dataset.ren; if (i == null) return;
+  const keys = state.settings.indexKeys, old = keys[i], nu = e.target.value.trim();
+  if (!nu || nu === old) { e.target.value = old; return; }
+  if (keys.includes(nu)) { toast('That index already exists.'); e.target.value = old; return; }
+  keys[i] = nu;
+  for (const r of Object.values(state.days)) if (r.idx && old in r.idx) { r.idx[nu] = r.idx[old]; delete r.idx[old]; }
+  persist('all'); renderLogica(); toast(`Renamed ${old} → ${nu}`);
+});
+$('#index-list').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const keys = state.settings.indexKeys;
+  if (b.dataset.up) { const i = +b.dataset.up; [keys[i - 1], keys[i]] = [keys[i], keys[i - 1]]; persist('settings'); }
+  else if (b.dataset.down) { const i = +b.dataset.down; [keys[i + 1], keys[i]] = [keys[i], keys[i + 1]]; persist('settings'); }
+  else if (b.dataset.del) {
+    const i = +b.dataset.del, k = keys[i], used = Object.values(state.days).filter(r => r.idx?.[k]).length;
+    if (!confirm(`Delete index "${k}"?${used ? ` Its values on ${used} day(s) will be erased.` : ''}`)) return;
+    keys.splice(i, 1);
+    for (const [ds, r] of Object.entries(state.days)) { if (r.idx) delete r.idx[k]; if (isEmptyRec(r)) delete state.days[ds]; }
+    persist('all'); refreshData();
+  } else return;
+  renderLogica();
+});
+$('#index-add').onclick = () => {
+  const inp = $('#index-new'), name = inp.value.trim(); if (!name) return inp.focus();
+  if (state.settings.indexKeys.includes(name)) return toast('That index already exists.');
+  state.settings.indexKeys.push(name); inp.value = ''; persist('settings'); renderLogica();
+};
+$('#index-new').addEventListener('keydown', e => { if (e.key === 'Enter') $('#index-add').click(); });
+function setQuery(set, label){ query = set; drawBase(); $('#q-out').textContent = set ? `${fmt(set.size)} ${label}` : ''; }
+const toGrid = () => $('#physica').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
+$('#q-go').onclick = () => {
+  const k = $('#q-key').value, raw = $('#q-val').value.trim(), v = raw.toLowerCase();
+  if (!k || !v) return toast('Choose an index and a value.');
+  setQuery(new Set(Object.entries(state.days).filter(([, r]) => (r.idx?.[k] || '').toLowerCase() === v).map(([ds]) => ds)), `days where ${k} = “${raw}”`);
+  toGrid();
+};
+$('#q-rec').onclick = () => { setQuery(new Set(Object.keys(state.days)), 'recorded days'); toGrid(); };
+$('#q-clear').onclick = () => { setQuery(null); $('#q-val').value = ''; };
+function renderLedger(){
+  const keys = state.settings.indexKeys, rows = Object.entries(state.days).sort((a, b) => b[0].localeCompare(a[0]));
+  let h = `<thead><tr><th>Dies</th><th>Identitas</th>${keys.map(k => `<th>${esc(k)}</th>`).join('')}<th>Virtus</th><th>Commentarium</th></tr></thead><tbody>`;
+  if (!rows.length) h += `<tr><td colspan="${keys.length + 4}" class="muted">No days recorded yet. Tabula rasa.</td></tr>`;
+  for (const [ds, r] of rows) {
+    const note = r.notes || r.inPower || r.notInPower || r.premeditatio || '';
+    h += `<tr data-open="${ds}" tabindex="0"><td>${ds}</td><td class="id">${dayId(ds).slice(11)}</td>${keys.map(k => `<td>${esc(r.idx?.[k] || '')}</td>`).join('')}
+      <td>${(r.virtues || []).map(v => VIRTUES.find(x => x.k === v)?.la.slice(0, 4).toUpperCase()).join(' ')}</td><td>${esc(note.length > 80 ? note.slice(0, 80) + '…' : note)}</td></tr>`;
+  }
+  $('#ledger').innerHTML = h + '</tbody>';
+}
+$('#ledger').addEventListener('click', e => { const tr = e.target.closest('[data-open]'); if (tr) openDay(tr.dataset.open); });
+$('#ledger').addEventListener('keydown', e => { const tr = e.target.closest('[data-open]'); if (tr && e.key === 'Enter') openDay(tr.dataset.open); });
+
+/* ---------- import / export ---------- */
+function exportJSON(){
+  const out = JSON.parse(JSON.stringify(state));
+  for (const ds of Object.keys(out.days)) out.days[ds] = { id: dayId(ds), ...out.days[ds] };
+  out.exported = new Date().toISOString();
+  download(`schema-stoicum-${ymd(...todayParts())}.json`, new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }));
+}
+function exportCSV(){
+  const keys = state.settings.indexKeys, q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const head = ['id', 'date', ...keys, 'virtues', 'in_nostra_potestate', 'non_in_nostra_potestate', 'premeditatio_malorum', 'commentarium', 'updated'];
+  const lines = [head.map(q).join(',')];
+  for (const [ds, r] of Object.entries(state.days).sort()) lines.push([dayId(ds), ds, ...keys.map(k => r.idx?.[k]), (r.virtues || []).join(' '), r.inPower, r.notInPower, r.premeditatio, r.notes, r.updated].map(q).join(','));
+  download(`schema-stoicum-${ymd(...todayParts())}.csv`, new Blob([lines.join('\r\n')], { type: 'text/csv' }));
+}
+$('#btn-json').onclick = $('#d-json').onclick = exportJSON;
+$('#d-csv').onclick = exportCSV;
+$('#d-png').onclick = () => {
+  if (!life()) return;
+  const c = document.createElement('canvas'); c.width = base.width; c.height = base.height;
+  const x = c.getContext('2d'); x.fillStyle = pal.bg; x.fillRect(0, 0, c.width, c.height); x.drawImage(base, 0, 0);
+  c.toBlob(b => download(`schema-stoicum-grid-${ymd(...todayParts())}.png`, b));
+};
+$('#d-import').onclick = () => $('#d-file').click();
+$('#d-file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!data || !data.settings || !data.days) throw new Error('not a Schema Stoicum export');
+    const n = Object.keys(data.days).length;
+    if (!confirm(`Replace the current data with this file (${n} recorded days)? Export a backup first if unsure.`)) return;
+    state = normalize(data); idCache.clear(); persist('all'); yearView = null; query = null; refreshAll(); toast(`Imported ${n} days`);
+  } catch (err) { toast('Import failed: ' + err.message); }
+};
+$('#btn-print').onclick = () => window.print();
+addEventListener('beforeprint', () => {
+  const L = life(), s = state.settings;
+  $('#print-meta').textContent = L ? `${s.name ? s.name + ' · ' : ''}Natus ${s.birth} · Expectatio ${s.expectancy} anni · Terminus ${ymd(L.termDate.getFullYear(), L.termDate.getMonth(), L.termDate.getDate())} · Printed ${new Date().toLocaleString()}` : '';
+  pal = PAL.print; drawBase();
+});
+addEventListener('afterprint', () => { pal = PAL.screen; drawBase(); });
+
+/* ---------- countdown & stats ---------- */
+let lastToday = null;
+$('#pbar').innerHTML = '<i></i>'.repeat(100);
+function tick(){
+  const L = life(); if (!L) { cdDisp.text('-----  --:--:--'); return; }
+  if (lastToday !== null && L.todayDn !== lastToday) { lastToday = L.todayDn; refreshAll(); return; }
+  lastToday = L.todayDn;
+  const now = Date.now(), rem = L.termDate - now, a = Math.abs(rem);
+  const days = Math.floor(a / 864e5), hh = Math.floor(a / 36e5) % 24, mm = Math.floor(a / 6e4) % 60, ss = Math.floor(a / 1e3) % 60;
+  cdDisp.text(`${((rem < 0 ? '+' : '') + days).padStart(5, ' ')} D ${pad(hh)}:${pad(mm)}:${pad(ss)}`);
+  const total = L.termDate - L.birthDate, livedMs = now - L.birthDate;
+  $('#s-age').textContent = (livedMs / (365.2425 * 864e5)).toFixed(2);
+  $('#s-lived').textContent = fmt(L.todayDn - L.birthDn);
+  $('#s-left').textContent = rem < 0 ? '+' + fmt(days) : fmt(L.termDn - L.todayDn);
+  $('#s-weeks').textContent = rem < 0 ? '—' : fmt(Math.floor((L.termDn - L.todayDn) / 7));
+  const pct = Math.min(100, livedMs / total * 100);
+  $('#s-pct').textContent = pct.toFixed(3) + '%';
+  const on = Math.floor(pct); [...$('#pbar').children].forEach((el, i) => el.classList.toggle('on', i < on));
+  if (ss === 0) $('#cd-live').textContent = `${fmt(days)} days ${rem < 0 ? 'beyond the expected terminus' : 'remaining'}`;
+}
+
+/* ---------- orchestration ---------- */
+function refreshData(){ drawBase(); drawOver(); if (yearView) renderYear(); renderEthica(); renderLedger(); fillQVals(); }
+function refreshAll(){
+  const L = life(), s = state.settings;
+  $('#mast-today').textContent = 'Hodie ' + ymd(...todayParts());
+  $('#mast-name').textContent = s.name ? `vita ${s.name} · memento mori` : 'memento mori';
+  $('#cd-term').textContent = L ? `Terminus ${ymd(L.termDate.getFullYear(), L.termDate.getMonth(), L.termDate.getDate())} · ${s.expectancy} anni` : 'Terminus —';
+  layoutGrid(); renderYear(); renderEthica(); renderLogica(); tick();
+}
+const recordToday = () => { const L = life(); if (!L) return openSettings(true); openDay(ymd(...L.today)); };
+$('#btn-today').onclick = $('#btn-today-2').onclick = recordToday;
+$('#btn-settings').onclick = () => openSettings(false);
+let rz = 0;
+addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { ticker.resize(); cdDisp.resize(); layoutGrid(); }); });
+addEventListener('storage', e => { if (store.mode === 'local' && e.key === STORE) { state = loadLocal() || defaultState(); idCache.clear(); refreshAll(); } });
+
+async function boot(){
+  if (location.protocol.startsWith('http')) {
+    try {
+      const remote = await api('GET', 'api/state');
+      store.mode = 'server'; setSync('saved', 'Server · saved');
+      if (remote.settings) state = normalize({ settings: remote.settings, days: remote.days || {} });
+      else {
+        const local = loadLocal();
+        if (local && (local.settings.birth || Object.keys(local.days).length) &&
+            confirm(`This browser holds ${Object.keys(local.days).length} recorded day(s) from the single-file edition. Copy them to the server?`)) {
+          state = local; persist('all');
+        }
+      }
+    } catch (e) { store.mode = 'local'; }
+  }
+  if (store.mode === 'local') { state = loadLocal() || defaultState(); setSync('local', 'Browser only'); }
+  refreshAll();
+  setInterval(tick, 1000);
+  if (!life()) openSettings(true);
+}
+boot();
+</script>
+</body>
+</html>

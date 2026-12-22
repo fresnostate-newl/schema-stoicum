@@ -1,0 +1,23 @@
+# podman compose up -d   →   http://localhost:8080
+services:
+  schema-stoicum:
+    build: .
+    image: localhost/schema-stoicum:latest
+    container_name: schema-stoicum
+    ports:
+      # Only this computer can reach it. Change to "8080:8080" to allow your LAN,
+      # and set SCHEMA_PASSWORD if you do.
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - schema-stoicum-data:/data
+    environment:
+      SCHEMA_PASSWORD: ${SCHEMA_PASSWORD:-}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  schema-stoicum-data:
