@@ -184,7 +184,11 @@ footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:18px}
 /* ---------- dialogs: light callout panels ---------- */
 dialog{border:0;border-radius:0;padding:0;max-width:800px;width:calc(100% - 32px);background:var(--paper);color:var(--paper-ink);box-shadow:10px 10px 0 rgba(0,0,0,.45)}
 dialog::backdrop{background:rgba(6,7,10,.72)}
-dialog input,dialog textarea,dialog select{background:#fff;color:var(--paper-ink);border-color:#9a9b9f}
+dialog input,dialog textarea,dialog select{background:#fff;color:var(--paper-ink);border-color:#9a9b9f;color-scheme:light}
+.date-row{display:flex;gap:8px}
+.date-row input{flex:1;cursor:pointer}
+.date-row .btn{padding:0 12px}
+input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.8}
 dialog .btn{color:var(--paper-ink);border-color:var(--paper-ink)}
 dialog .btn:hover{background:var(--paper-ink);color:var(--paper)}
 dialog .btn.primary{background:var(--paper-ink);color:var(--paper)}
@@ -445,7 +449,7 @@ dialog .note{color:var(--paper-3)}
     <div><b>Love of fate</b><span><i>Amor fati</i>: embrace whatever happens.</span></div>
     <div><b>The highest good</b><span><i>Summum bonum</i>: virtue is the only true good.</span></div>
   </div>
-  <div class="colophon"><span>Schema Stoicum · Descriptio Stoica</span><span id="colo-id">—</span><span id="colo-mode">—</span></div>
+  <div class="colophon"><span>Schema Stoicum · Descriptio Stoica</span><span id="colo-mode">—</span></div>
 </footer>
 </div>
 
@@ -478,11 +482,10 @@ dialog .note{color:var(--paper-3)}
     <div class="dlg-body">
       <div class="sgrid">
         <label class="full"><span class="lbl">Name <small>shown in the masthead (optional) · <i class="la">nomen</i></small></span><input id="set-name" maxlength="60" autocomplete="off"></label>
-        <label><span class="lbl">Date of birth <small><i class="la">dies natalis</i></small></span><input id="set-birth" type="date" required></label>
+        <label><span class="lbl">Date of birth <small>click to choose · <i class="la">dies natalis</i></small></span><span class="date-row"><input id="set-birth" type="date" min="1900-01-01" required><button class="btn" type="button" id="set-cal" aria-label="Open calendar to choose date of birth"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="2.5" width="13" height="12"/><path d="M1.5 6.5h13M5 1v3M11 1v3"/></svg></button></span></label>
         <label><span class="lbl">Life expectancy <small>in years · <i class="la">expectatio</i></small></span><input id="set-exp" type="number" min="1" max="120" step="1" required></label>
-        <label><span class="lbl">Years on the grid <small>100–120 · <i class="la">spatium</i></small></span><input id="set-span" type="number" min="100" max="120" step="1" required></label>
-        <label><span class="lbl">ID seed <small>random seed behind every day ID · <i class="la">semen</i></small></span><input id="set-seed" readonly></label>
-        <p class="note full" style="margin:0">The countdown runs to your date of birth plus your life expectancy. Days after that point appear as <i>beyond expectancy</i> (<i>additum</i>). Every day's ID comes from its date and this seed, so IDs never change. The seed is included in exports.</p>
+        <label class="full"><span class="lbl">Years on the grid <small>100–120 · <i class="la">spatium</i></small></span><input id="set-span" type="number" min="100" max="120" step="1" required></label>
+        <p class="note full" style="margin:0">The countdown runs to your date of birth plus your life expectancy. Days after that point appear as <i>beyond expectancy</i> (<i>additum</i>). Every day gets a permanent ID automatically.</p>
       </div>
     </div>
     <div class="dlg-foot">
@@ -950,11 +953,15 @@ $('#day-dlg').addEventListener('close', () => { flushSave(); curDay = null; });
 function openSettings(required){
   const s = state.settings;
   $('#set-name').value = s.name; $('#set-birth').value = s.birth; $('#set-exp').value = s.expectancy;
-  $('#set-span').value = s.span; $('#set-seed').value = s.seed; $('#set-err').textContent = '';
+  $('#set-span').value = s.span; $('#set-err').textContent = '';
+  $('#set-birth').max = ymd(...todayParts());
   $('#set-cancel').hidden = !!required && !life();
   if (!$('#set-dlg').open) $('#set-dlg').showModal();
 }
 $('#set-dlg').addEventListener('cancel', e => { if (!life()) e.preventDefault(); });
+function openBirthPicker(){ const i = $('#set-birth'); try { i.showPicker(); } catch (e) { i.focus(); } }
+$('#set-birth').addEventListener('click', openBirthPicker);
+$('#set-cal').addEventListener('click', openBirthPicker);
 $('#set-form').addEventListener('submit', e => {
   if (e.submitter?.value !== 'save') return;
   const birth = $('#set-birth').value, b = parseYmd(birth);
@@ -992,7 +999,6 @@ function renderLogica(){
   sel.innerHTML = keys.map(k => `<option>${esc(k)}</option>`).join('');
   if (keys.includes(prev)) sel.value = prev;
   fillQVals(); renderLedger();
-  $('#colo-id').textContent = 'ID seed ' + state.settings.seed.slice(0, 8) + '…';
   const srv = store.mode === 'server';
   $('#data-where').textContent = srv ? 'stored on the server' : 'stored in this browser';
   $('#data-note').textContent = srv
