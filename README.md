@@ -53,6 +53,21 @@ SCHEMA_PASSWORD='something long' podman compose up -d
 The browser then asks for a password (any username works). Use HTTPS through a reverse proxy
 if it will cross an untrusted network; Basic auth alone sends the password unencrypted.
 
+### Over Tailscale
+
+To reach it from your other Tailscale devices without opening it to the LAN, publish the port
+on this machine's Tailscale address as well. In `deploy/schema-stoicum.container`, uncomment
+the second `PublishPort` line and put in the address from `tailscale ip -4`, then:
+
+```bash
+cp deploy/schema-stoicum.container ~/.config/containers/systemd/
+systemctl --user daemon-reload && systemctl --user restart schema-stoicum
+```
+
+Open `http://<tailscale-ip>:8080` (or `http://<machine-name>:8080` with MagicDNS) from any
+device on your tailnet. Tailscale encrypts the traffic, so a password is optional here; set one
+if other people share your tailnet.
+
 ## No container? Open the file
 
 `web/index.html` also works opened directly from disk. It then saves to the browser's

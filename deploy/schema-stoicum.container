@@ -13,6 +13,9 @@ Description=Schema Stoicum (Memento Mori life schematic)
 Image=localhost/schema-stoicum:latest
 ContainerName=schema-stoicum
 PublishPort=127.0.0.1:8080:8080
+# Also reachable over Tailscale (tailnet devices only, not the LAN).
+# Replace with this machine's address from `tailscale ip -4`:
+# PublishPort=100.x.y.z:8080:8080
 Volume=schema-stoicum-data:/data
 # Environment=SCHEMA_PASSWORD=change-me
 HealthCmd=wget -qO- http://127.0.0.1:8080/api/health
@@ -20,6 +23,8 @@ HealthInterval=30s
 
 [Service]
 Restart=on-failure
+# If a PublishPort address (e.g. tailscale0) isn't up yet, retry until it is
+RestartSec=15
 
 [Install]
 WantedBy=default.target
